@@ -8,57 +8,51 @@ import { site } from "@/lib/site";
 export default function Home() {
   return (
     <>
-      {/* ================= HÉROS ================= */}
-      <section className="hero">
-        <p className="side t">
-          Entretien
-          <br />
-          Réparation
-          <br />
-          Diagnostic
-          <br />
-          Dépannage
-        </p>
-        <div className="in-w hero-g">
-          <div>
-            <span className="lbl">[ Mécanique automobile à domicile ]</span>
-            <h1 className="H" style={{ marginTop: 22 }}>
-              Votre garage
-              <br />
-              <span className="g">vient à vous,</span>
-              <br />
-              <span className="o">chez vous.</span>
-            </h1>
-            <p className="sub">
-              Particulier ou professionnel, je répare et j&apos;entretiens votre voiture devant chez vous ou sur votre
-              lieu de travail. {site.city} et {site.radiusKm} km autour.
-            </p>
-            <div className="acts">
-              <GoLink href="/devis">Demander un devis gratuit</GoLink>
-              <a className="tel" href={site.phoneHref}>
-                <small>Ou appelez-moi</small>
-                {site.phone}
-              </a>
-            </div>
-          </div>
-          <figure className="hero-photo">
+      {/* ================= HÉROS : grande photo d'intérieur ================= */}
+      <section className="hero2">
+        <div className="in-w">
+          <div className="h2-frame">
             <Image
-              src={photos.hero}
-              alt="Mains d'un mécanicien resserrant un collier sur un moteur, capot ouvert"
+              className="h2-img"
+              src={photos.heroInterieur}
+              alt="Intérieur d'une voiture : volant, tableau de bord et console centrale"
               fill
-              sizes="(max-width: 980px) 100vw, 46vw"
+              sizes="(max-width: 1320px) 100vw, 1320px"
               placeholder="blur"
               loading="eager"
               fetchPriority="high"
             />
-            <svg className="hp-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M0 18 C30 6 70 4 100 20" fill="none" stroke="#E5431A" strokeWidth="0.5" vectorEffect="non-scaling-stroke" />
+            <div className="h2-shade" aria-hidden="true" />
+            <svg className="h2-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M62 100 C 72 62, 84 36, 100 22" fill="none" stroke="#E5431A" strokeWidth="0.6" vectorEffect="non-scaling-stroke" />
             </svg>
-            <figcaption className="hp-tag">
-              <span>Intervention</span>
-              <b>à domicile ou au travail</b>
-            </figcaption>
-          </figure>
+            <div className="h2-content">
+              <span className="lbl">[ Mécanique automobile à domicile ]</span>
+              <h1 className="H">
+                Votre garage
+                <br />
+                <span className="g">vient à vous,</span>
+                <br />
+                <span className="o">chez vous.</span>
+              </h1>
+              <p className="sub">
+                Particulier ou professionnel, je répare et j&apos;entretiens votre voiture devant chez vous ou sur votre
+                lieu de travail. {site.city} et {site.radiusKm} km autour.
+              </p>
+              <div className="acts">
+                <GoLink href="/devis">Demander un devis gratuit</GoLink>
+                <a className="tel" href={site.phoneHref}>
+                  <small>Ou appelez-moi</small>
+                  {site.phone}
+                </a>
+              </div>
+            </div>
+            <p className="h2-corner" aria-hidden="true">
+              <span>Ain</span>
+              <span>Rhône</span>
+              <span>Isère</span>
+            </p>
+          </div>
         </div>
         <TrustStrip />
       </section>

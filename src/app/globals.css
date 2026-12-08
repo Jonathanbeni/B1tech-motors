@@ -447,3 +447,32 @@ footer{background:#08090A;border-top:1px solid var(--line);padding:30px 0}
 .abr .pic img{object-fit:cover}
 .abr .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,16,18,.45),transparent 40%);pointer-events:none}
 .abr .pic .lbl{z-index:1;color:#fff}
+
+/* =====================================================================
+   Héros v2 : grande photo d'intérieur (inspirée du 1er modèle)
+   ===================================================================== */
+.hero2{position:relative;background:radial-gradient(120% 90% at 78% 20%,#1E2226 0%,#111315 55%,#0B0C0D 100%);padding-top:96px;padding-bottom:clamp(70px,8vw,120px);clip-path:polygon(0 0,100% 0,100% 100%,64% 100%,58% calc(100% - 50px),0 calc(100% - 50px))}
+.h2-frame{position:relative;height:clamp(560px,78vh,780px);border-radius:28px;overflow:hidden;background:#15181A;box-shadow:0 40px 80px -40px rgba(0,0,0,.8),0 0 0 1px #24292D}
+.h2-img{object-fit:cover;object-position:70% center;animation:h2zoom 2.2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes h2zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+.h2-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,12,13,.94) 0%,rgba(11,12,13,.82) 30%,rgba(11,12,13,.35) 58%,rgba(11,12,13,0) 80%),linear-gradient(0deg,rgba(11,12,13,.75) 0%,rgba(11,12,13,0) 40%)}
+.h2-line{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.h2-content{position:absolute;left:clamp(24px,5vw,72px);bottom:clamp(28px,5vw,64px);max-width:640px;z-index:2}
+.h2-content .H{font-size:clamp(40px,5.4vw,82px);margin-top:20px}
+.h2-content .sub{max-width:46ch;margin:22px 0 30px;color:#D0D4D7;font-size:clamp(16px,1.3vw,19px)}
+.h2-content .acts{display:flex;flex-wrap:wrap;align-items:center;gap:18px 34px}
+.h2-content>*{animation:h2up .9s cubic-bezier(.2,.7,.2,1) both}
+.h2-content>*:nth-child(2){animation-delay:.12s}.h2-content>*:nth-child(3){animation-delay:.24s}.h2-content>*:nth-child(4){animation-delay:.36s}
+@keyframes h2up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.h2-corner{position:absolute;right:28px;top:26px;display:flex;flex-direction:column;align-items:flex-end;gap:2px;margin:0;font:500 11px/1.5 "Archivo",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#E4E6E7;z-index:2}
+.h2-corner::before{content:"";width:28px;height:2px;background:var(--o);margin-bottom:8px}
+.hero2 .trust{margin-top:clamp(18px,2.4vw,34px)}
+@media(max-width:760px){
+  .hero2{padding-top:88px;clip-path:polygon(0 0,100% 0,100% 100%,0 calc(100% - 30px))}
+  .h2-frame{height:auto;min-height:640px;border-radius:20px;margin-inline:-6px}
+  .h2-img{object-position:62% 30%}
+  .h2-shade{background:linear-gradient(0deg,rgba(11,12,13,.97) 0%,rgba(11,12,13,.88) 45%,rgba(11,12,13,.2) 75%,rgba(11,12,13,.1) 100%)}
+  .h2-content{left:20px;right:20px;bottom:22px}
+  .h2-corner{right:18px;top:18px}
+}
+@media(max-width:760px){.h2-line{display:none}}

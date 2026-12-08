@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import AboutArt from "@/components/AboutArt";
+import Image from "next/image";
+import { photos } from "@/lib/photos";
 import { Check } from "@/components/Icons";
 import { Badges, CtaBand, PageHero } from "@/components/Sections";
 import { reasons } from "@/lib/site";
@@ -50,8 +51,7 @@ export default function APropos() {
             </p>
           </div>
           <figure className="pic" style={{ margin: 0, minHeight: 460 }}>
-            <AboutArt />
-            <figcaption className="tag">Illustration provisoire — à remplacer par votre portrait</figcaption>
+            <Image src={photos.mains} alt="Mains d'un mécanicien resserrant un collier sur un moteur" fill sizes="(max-width: 860px) 100vw, 50vw" placeholder="blur" style={{ objectFit: "cover" }} />
           </figure>
         </div>
       </section>
