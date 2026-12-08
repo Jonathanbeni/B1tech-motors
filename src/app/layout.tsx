@@ -30,6 +30,7 @@ export const metadata: Metadata = {
     siteName: "B1 Tech Motors",
   },
   icons: { icon: "/favicon.svg" },
+  robots: site.indexable ? undefined : { index: false, follow: false },
 };
 
 export const viewport: Viewport = {

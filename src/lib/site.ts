@@ -20,6 +20,8 @@ export const site = {
   ],
   payment: ["espèces", "virement", "carte bancaire"],
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  /** Le site n'est référencé par Google que si NEXT_PUBLIC_ALLOW_INDEXING=true (à activer au vrai lancement) */
+  indexable: process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true",
 } as const;
 
 export const nav = [

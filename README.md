@@ -62,6 +62,18 @@ npm run lint       # vérifie la qualité du code
 E-mails de notification (facultatif) : créer un compte **resend.com**, ajouter `RESEND_API_KEY` dans `.env.local`.
 Sans domaine vérifié chez Resend, les e-mails de test ne peuvent partir que vers l'adresse du compte Resend.
 
+## Mettre en ligne une démo (Vercel, sans GitHub)
+
+Dans le terminal de VS Code, dans le dossier du projet :
+
+```bash
+npx vercel          # 1re fois : connexion + questions (laisser les réponses par défaut)
+npx vercel --prod   # publie la version à montrer
+```
+
+Par défaut le site n'est **pas indexé par Google** (version de démonstration).
+Au vrai lancement, ajouter `NEXT_PUBLIC_ALLOW_INDEXING=true` dans les variables d'environnement Vercel.
+
 ## Mettre en ligne (Vercel)
 
 1. Envoyer le projet sur GitHub.
