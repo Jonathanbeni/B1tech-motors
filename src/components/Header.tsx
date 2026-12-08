@@ -2,17 +2,30 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { nav } from "@/lib/site";
 import LogoMark from "./LogoMark";
 
-/** En-tête commun : logo + menu en pilule rouge (repliable sur mobile) */
+/**
+ * En-tête commun : logo + menu en pilule rouge + bouton « Devis gratuit ».
+ * Reste fixé en haut de l'écran et prend un fond sombre dès qu'on fait défiler.
+ */
 export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const cls = ["site-head", scrolled && "scrolled", pathname.startsWith("/admin") && "on-light"].filter(Boolean).join(" ");
 
   return (
-    <header className={`site-head${pathname.startsWith("/admin") ? " on-light" : ""}`}>
+    <header className={cls}>
       <a className="skip" href="#contenu">
         Aller au contenu
       </a>
@@ -41,6 +54,10 @@ export default function Header() {
             })}
           </ul>
         </nav>
+
+        <Link className="hcta" href="/devis">
+          Devis gratuit
+        </Link>
 
         <button className="burger" aria-expanded={open} aria-controls="nav" onClick={() => setOpen((o) => !o)}>
           Menu <i />

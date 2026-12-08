@@ -127,3 +127,30 @@ export const guarantees = [
   { icon: "eye", label: "Aucun travail caché", detail: "Clarté et honnêteté" },
   { icon: "shield", label: "Zones de travail protégées", detail: "Respect de votre véhicule" },
 ] as const;
+
+export const faq = [
+  {
+    q: "Quelles marques de voitures prenez-vous en charge ?",
+    a: "Toutes les marques. J'utilise une valise de diagnostic professionnelle multimarque pour lire et effacer les codes défauts.",
+  },
+  {
+    q: "Où intervenez-vous ?",
+    a: `À ${site.city} et dans un rayon de ${site.radiusKm} km, principalement dans l'Ain, le Rhône et l'Isère. Au-delà, demandez-moi : je peux m'adapter.`,
+  },
+  {
+    q: "Le devis est-il payant ?",
+    a: "Non. Le devis est gratuit et sans engagement, établi sur place ou par écrit. Aucun travail ne commence sans votre accord.",
+  },
+  {
+    q: "Puis-je fournir mes propres pièces ?",
+    a: "Oui. Vous pouvez fournir les pièces ou me laisser m'en charger : on le précise ensemble au moment du devis.",
+  },
+  {
+    q: "Que dois-je prévoir pour l'intervention ?",
+    a: "Un emplacement accessible pour votre voiture et pour mon véhicule atelier, à votre domicile ou sur votre lieu de travail.",
+  },
+  {
+    q: "Comment puis-je payer ?",
+    a: "En espèces, par virement ou par carte bancaire. Vous recevez une facture claire, sans surprise.",
+  },
+];

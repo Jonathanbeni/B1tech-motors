@@ -327,3 +327,83 @@ footer{background:#08090A;border-top:1px solid var(--line);padding:30px 0}
 .q-form select,.q-form input{min-height:44px;padding:8px 12px;border:1px solid #B4BABD;font:15px "Archivo",sans-serif;background:#fff}
 @media(max-width:760px){.q summary{grid-template-columns:1fr;gap:6px}.q-body dl{grid-template-columns:1fr 1fr}}
 .on-light .logo b span{color:#15181A}.on-light .logo small{color:#5A6166}
+
+/* =====================================================================
+   Améliorations « site professionnel »
+   ===================================================================== */
+
+/* ---------- En-tête fixe ---------- */
+.site-head{position:fixed;transition:background .3s,box-shadow .3s,padding .3s}
+.site-head .bar{padding-block:18px;transition:padding .3s}
+.site-head.scrolled{background:rgba(14,16,18,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 1px 0 #24292D}
+.site-head.scrolled .bar{padding-block:10px}
+.site-head.scrolled.on-light{background:rgba(255,255,255,.9);box-shadow:0 1px 0 #D3D6D8}
+.site-head.scrolled.on-light nav.menu{box-shadow:none}
+.hcta{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border:1px solid #fff;color:#fff;text-decoration:none;font:600 13.5px/1 "Archivo",sans-serif;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;transition:background .2s,color .2s}
+.hcta:hover{background:#fff;color:#111}
+.on-light .hcta{border-color:#15181A;color:#15181A}
+.on-light .hcta:hover{background:#15181A;color:#fff}
+.bar{gap:16px}
+.bar .logo{margin-right:auto}
+@media(max-width:1180px){.hcta{display:none}}
+@media(max-width:980px){.burger{order:3}}
+
+/* ---------- Bande d'arguments clés ---------- */
+.trust{list-style:none;margin:clamp(10px,2vw,30px) auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid #262B2F;position:relative;z-index:2}
+.trust li{display:flex;gap:12px;align-items:flex-start;padding:22px 18px 0 0}
+.trust li+li{padding-left:22px;border-left:1px solid #262B2F}
+.trust svg{width:22px;height:22px;flex:none;color:var(--o);margin-top:2px}
+.trust b{display:block;font-weight:600;color:#fff;font-size:15.5px}
+.trust span{font-size:14px;color:var(--mut);line-height:1.4}
+@media(max-width:980px){.trust{grid-template-columns:1fr 1fr;row-gap:18px}.trust li:nth-child(3){border-left:0;padding-left:0}}
+@media(max-width:480px){.trust{grid-template-columns:1fr}.trust li+li{border-left:0;padding-left:0}}
+
+/* ---------- Bloc À propos restructuré ---------- */
+.ab{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)}
+.abr{display:flex;flex-direction:column;background:var(--lt2)}
+.abr .pic{min-height:0;aspect-ratio:16/11}
+.abr .nums{background:transparent;padding:clamp(20px,2.6vw,36px)}
+.abr .nums dl{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px}
+.abr .nums div{border-bottom:1px solid #B4BABD}
+.abr .nums div:nth-last-child(-n+2){border-bottom:0}
+@media(max-width:1080px){.ab{grid-template-columns:1fr 1fr}.abr .nums dl{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.ab{grid-template-columns:1fr}}
+
+/* ---------- En-têtes des pages intérieures : visuel ---------- */
+.phero::after{display:none}
+.phero-art{position:absolute;right:max(-60px,-4vw);top:50%;width:min(560px,46vw);height:auto;transform:translateY(-46%);opacity:.9;pointer-events:none}
+.phero .in-w{position:relative;z-index:1}
+@media(max-width:760px){.phero-art{width:300px;right:-120px;top:120px;transform:none;opacity:.35}}
+
+/* ---------- FAQ ---------- */
+.faq{border-top:1px solid #C4C9CC}
+.faq details{border-bottom:1px solid #C4C9CC}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:64px;padding:16px 0;cursor:pointer;list-style:none;font:500 18px/1.35 "Archivo",sans-serif;color:#15181A}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary span{position:relative;flex:none;width:30px;height:30px;border:1px solid #9AA1A5;border-radius:50%;transition:background .2s,border-color .2s,transform .3s}
+.faq summary span::before,.faq summary span::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:#15181A;transform:translate(-50%,-50%)}
+.faq summary span::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .3s}
+.faq details[open] summary span{background:var(--o);border-color:var(--o)}
+.faq details[open] summary span::before,.faq details[open] summary span::after{background:#fff}
+.faq details[open] summary span::after{transform:translate(-50%,-50%) rotate(0)}
+.faq summary:hover{color:var(--od)}
+.faq p{margin:0 0 22px;max-width:62ch;color:#3C4348}
+
+/* ---------- Pied de page complet ---------- */
+.foot{background:#08090A;border-top:1px solid var(--line);padding:clamp(50px,6vw,80px) 0 0;color:#B5BBBF}
+.foot-g{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,60px)}
+.foot h2{font:600 12px/1 "Archivo",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff;margin:6px 0 20px}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:11px;font-size:15px}
+.foot a{text-decoration:none;color:#B5BBBF;transition:color .2s}
+.foot a:hover{color:#fff}
+.foot-brand p{margin:20px 0 22px;max-width:38ch;font-size:15px;line-height:1.6}
+.foot-brand .logo b{font-size:24px}
+.foot-cta{color:var(--o2)!important;font-weight:600}
+.foot-tel{font:600 22px/1 "Archivo",sans-serif;color:#fff!important}
+.foot .muted{color:#6E767B}
+.foot-b{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;margin-top:clamp(40px,5vw,64px);padding-block:22px;border-top:1px solid #1F2327;font-size:13.5px;color:#6E767B}
+.foot-b nav{display:flex;flex-wrap:wrap;gap:8px 26px}
+@media(max-width:980px){.foot-g{grid-template-columns:1fr 1fr}.foot-brand{grid-column:1/-1}.foot{padding-bottom:84px}}
+@media(max-width:520px){.foot-g{grid-template-columns:1fr}}
+@media(max-width:480px){.trust{grid-template-columns:1fr 1fr;column-gap:14px}.trust li{padding-top:16px}.trust li+li{border-left:0;padding-left:0}.trust b{font-size:14.5px}.trust span{font-size:13px}}
+@media(max-width:700px){.abr .pic .lbl{display:none}.abr .pic .tag{font-size:11px}}

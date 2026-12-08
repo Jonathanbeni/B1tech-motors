@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { guarantees, services, site, steps } from "@/lib/site";
-import { Arrow, GuaranteeGlyph, ServiceGlyph } from "./Icons";
+import { GEAR_PATH } from "@/lib/gear";
+import { faq, guarantees, services, site, steps } from "@/lib/site";
+import { Arrow, Check, GuaranteeGlyph, ServiceGlyph } from "./Icons";
 
 /** Bouton rond rouge avec flèche + libellé */
 export function GoLink({ href, children }: { href: string; children: React.ReactNode }) {
@@ -38,6 +39,33 @@ export function PageHero({
         <h1 className="H">{title}</h1>
         {sub && <p className="sub">{sub}</p>}
       </div>
+      {/* Visuel technique (engrenage + cotes) pour habiller la droite de l'en-tête */}
+      <svg className="phero-art" viewBox="-300 -300 600 600" aria-hidden="true">
+        <defs>
+          <linearGradient id="ph-st" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#4A5258" />
+            <stop offset=".6" stopColor="#1C2023" />
+            <stop offset="1" stopColor="#30373C" />
+          </linearGradient>
+        </defs>
+        <circle r="290" fill="none" stroke="#2C3136" strokeDasharray="3 8" />
+        <g className="spin">
+          <path d={GEAR_PATH} fill="url(#ph-st)" stroke="#0E1012" strokeWidth="3" />
+          <circle r="170" fill="#121416" />
+          <circle r="170" fill="none" stroke="#2F353A" strokeWidth="8" />
+          <g fill="#0B0C0D">
+            <circle cx="0" cy="-110" r="32" />
+            <circle cx="104" cy="-34" r="32" />
+            <circle cx="64" cy="89" r="32" />
+            <circle cx="-64" cy="89" r="32" />
+            <circle cx="-104" cy="-34" r="32" />
+          </g>
+          <circle r="58" fill="#2A3034" />
+          <circle r="22" fill="#0B0C0D" />
+        </g>
+        <path d="M-280 -40 A 290 290 0 0 1 120 -264" fill="none" stroke="#E5431A" strokeWidth="3" />
+        <circle cx="-280" cy="-40" r="6" fill="#E5431A" />
+      </svg>
     </section>
   );
 }
@@ -109,5 +137,45 @@ export function CtaBand({ title = "Une panne, un entretien à prévoir ?" }: { t
         </div>
       </div>
     </section>
+  );
+}
+
+/** Bande d'arguments clés (sous le héros de l'accueil) */
+export function TrustStrip() {
+  const items = [
+    { t: "Toutes marques", d: "Diagnostic multimarque" },
+    { t: "Devis gratuit", d: "Avant toute intervention" },
+    { t: "Sans remorquage", d: "Je viens à vous" },
+    { t: "Paiement simple", d: "Espèces, virement, carte" },
+  ];
+  return (
+    <ul className="trust in-w" aria-label="Points clés">
+      {items.map((i) => (
+        <li key={i.t}>
+          <Check />
+          <span>
+            <b>{i.t}</b>
+            {i.d}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Questions fréquentes (accordéon natif <details>) */
+export function Faq() {
+  return (
+    <div className="faq">
+      {faq.map((f) => (
+        <details key={f.q}>
+          <summary>
+            {f.q}
+            <span aria-hidden="true" />
+          </summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
   );
 }

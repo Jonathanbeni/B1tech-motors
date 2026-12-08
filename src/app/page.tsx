@@ -2,7 +2,7 @@ import Link from "next/link";
 import HeroArt from "@/components/HeroArt";
 import AboutArt from "@/components/AboutArt";
 import ZoneMap from "@/components/ZoneMap";
-import { Badges, GoLink, ServiceCards, Steps } from "@/components/Sections";
+import { Badges, Faq, GoLink, ServiceCards, Steps, TrustStrip } from "@/components/Sections";
 import { site } from "@/lib/site";
 
 export default function Home() {
@@ -45,6 +45,7 @@ export default function Home() {
             <HeroArt />
           </div>
         </div>
+        <TrustStrip />
       </section>
 
       {/* ================= À PROPOS + CHIFFRES ================= */}
@@ -71,6 +72,7 @@ export default function Home() {
             </Link>
             <p className="est">Titre professionnel · Mécanicien de maintenance automobile</p>
           </div>
+          <div className="abr">
           <figure className="pic" style={{ margin: 0 }}>
             <AboutArt />
             <span className="lbl">
@@ -79,7 +81,7 @@ export default function Home() {
               Réparation
               <br />À domicile
             </span>
-            <figcaption className="tag">Illustration provisoire — à remplacer par une photo de vous en intervention</figcaption>
+            <figcaption className="tag">Illustration provisoire — à remplacer par une photo de votre véhicule atelier</figcaption>
           </figure>
           <div className="nums">
             <dl>
@@ -107,6 +109,7 @@ export default function Home() {
                 <dd>des travaux sur devis gratuit</dd>
               </div>
             </dl>
+          </div>
           </div>
         </div>
       </section>
@@ -167,6 +170,24 @@ export default function Home() {
           </h2>
         </div>
         <Badges />
+      </section>
+
+      {/* ================= FAQ ================= */}
+      <section className="sec light" aria-labelledby="t-faq">
+        <div className="in-w two">
+          <div>
+            <span className="lbl">[ Questions fréquentes ]</span>
+            <h2 className="H" id="t-faq" style={{ marginTop: 20, fontSize: "clamp(32px,3.6vw,54px)" }}>
+              Vos questions,
+              <br />
+              <span className="g">mes réponses</span>
+            </h2>
+            <p className="lead-p" style={{ marginTop: 22 }}>
+              Une autre question ? Appelez-moi au <a href={site.phoneHref}>{site.phone}</a>.
+            </p>
+          </div>
+          <Faq />
+        </div>
       </section>
 
       {/* ================= ZONE + CONTACT ================= */}
