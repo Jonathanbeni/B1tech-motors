@@ -12,7 +12,7 @@ export default function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="site-head">
+    <header className={`site-head${pathname.startsWith("/admin") ? " on-light" : ""}`}>
       <a className="skip" href="#contenu">
         Aller au contenu
       </a>

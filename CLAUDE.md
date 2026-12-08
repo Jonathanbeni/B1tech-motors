@@ -61,7 +61,7 @@ Admin : `/admin` (vue du jour), `/admin/demandes`, `/admin/devis`, `/admin/agend
 ## Feuille de route
 1. ✅ **Socle** (FAIT) : créer le projet Next.js, porter le design de `reference/` (layout, header, footer, page d'accueil),
    créer les pages publiques, déployer sur Vercel.
-2. **Devis** : formulaire `/devis` enregistré dans Supabase + e-mail à Christophe + `/admin/demandes`.
+2. ✅ **Devis** (FAIT — reste à tester avec le vrai projet Supabase) : formulaire `/devis` enregistré dans Supabase + e-mail à Christophe + `/admin/demandes`.
 3. **Comptes clients** : inscription/connexion, profil, véhicules, historique ; RLS.
 4. **Rendez-vous** : disponibilités, réservation de créneau après devis accepté, e-mails de confirmation et rappel.
 5. **Paiement** : Stripe Checkout (acompte / solde), webhooks, factures PDF numérotées.
@@ -84,10 +84,19 @@ Admin : `/admin` (vue du jour), `/admin/demandes`, `/admin/devis`, `/admin/agend
 - `src/components/` : Header (client), Footer, Sections (PageHero, ServiceCards, Steps, Badges, CtaBand, GoLink),
   HeroArt / AboutArt / ZoneMap (illustrations SVG), QuoteForm (client), Legal, Icons, Reveal (animations)
 - Pages : `src/app/<route>/page.tsx`
-- `QuoteForm` ouvre pour l'instant un e-mail pré-rempli : à remplacer à l'étape 2 par une Server Action + Supabase
 - Pages légales : champs « À compléter » visibles (composant `Todo`)
 
 ## Next.js
 Version 16 avec `cacheComponents` activé. Avant d'écrire du code Next.js, lis le guide concerné dans
 `node_modules/next/dist/docs/` (voir AGENTS.md) : certaines API diffèrent des anciennes versions.
 Vérifie toujours avec `npm run build` et `npm run lint` avant de dire qu'une étape est terminée.
+
+## Étape 2 (faite) — devis + back-office
+- Schéma SQL : `supabase/schema.sql` (profiles, quote_requests, RLS, fonction is_admin, triggers)
+- Clés : `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY` (voir .env.example)
+- `src/lib/supabase/server.ts` : `createClient()` (session de l'utilisateur, RLS) et `createAdminClient()` (clé secrète, serveur uniquement)
+- `src/proxy.ts` : protège `/admin/*` (redirige vers `/admin/connexion`)
+- `src/lib/quotes.ts` : validation Zod + libellés des statuts ; `src/lib/auth.ts` : `getAdmin()`
+- `src/app/devis/actions.ts` : Server Action `submitQuote` (validation, insertion, e-mail Resend facultatif, piège à robots)
+- `src/app/admin/` : connexion, liste des demandes filtrable par statut, changement de statut + note interne
+- Avec cacheComponents : toute lecture de session/cookies se fait DANS un `<Suspense>`

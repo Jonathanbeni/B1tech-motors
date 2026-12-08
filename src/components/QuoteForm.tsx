@@ -1,92 +1,92 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useActionState, useEffect, useRef } from "react";
+import { submitQuote } from "@/app/devis/actions";
+import type { QuoteFormState } from "@/lib/quotes";
 import { services, site } from "@/lib/site";
 
-type Errors = Partial<Record<string, string>>;
+const initial: QuoteFormState = { ok: false };
 
 /**
  * Formulaire de demande de devis.
- *
- * ÉTAPE 1 (actuelle) : à l'envoi, ouvre la messagerie du visiteur avec un e-mail pré-rempli
- * adressé à Christophe.
- * ÉTAPE 2 (à faire) : remplacer `handleSubmit` par une Server Action qui enregistre la demande
- * dans Supabase (table quote_requests) et envoie un e-mail via Resend.
+ * L'envoi passe par la Server Action `submitQuote` (src/app/devis/actions.ts) :
+ * validation, enregistrement dans Supabase, e-mail à Christophe.
  */
 export default function QuoteForm() {
-  const [errors, setErrors] = useState<Errors>({});
-  const [sent, setSent] = useState(false);
+  const [state, action, pending] = useActionState(submitQuote, initial);
   const selectRef = useRef<HTMLSelectElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+  const v = state.values ?? {};
+  const err = state.errors ?? {};
 
   // Pré-sélectionne la prestation si on arrive depuis /prestations (?prestation=freinage)
   useEffect(() => {
     const p = new URLSearchParams(window.location.search).get("prestation");
-    if (p && selectRef.current && services.some((s) => s.slug === p)) selectRef.current.value = p;
-  }, []);
+    if (p && selectRef.current && !state.values && services.some((s) => s.slug === p)) selectRef.current.value = p;
+  }, [state.values]);
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const f = new FormData(e.currentTarget);
-    const v = (k: string) => String(f.get(k) ?? "").trim();
+  // Place le curseur sur le premier champ en erreur
+  useEffect(() => {
+    const first = Object.keys(state.errors ?? {})[0];
+    if (first) formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+  }, [state.errors]);
 
-    const errs: Errors = {};
-    if (!v("nom")) errs.nom = "Indiquez votre nom.";
-    if (!/^(\+33|0)[1-9](\s?\d{2}){4}$/.test(v("telephone").replace(/[.\-]/g, " ").replace(/\s+/g, " ")))
-      errs.telephone = "Numéro de téléphone français attendu (ex. 06 12 34 56 78).";
-    if (v("email") && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("email"))) errs.email = "Adresse e-mail invalide.";
-    if (!v("marque")) errs.marque = "Indiquez la marque.";
-    if (!v("modele")) errs.modele = "Indiquez le modèle.";
-    if (v("description").length < 10) errs.description = "Décrivez votre besoin en quelques mots.";
-    if (!f.get("consent")) errs.consent = "Merci d'accepter pour que je puisse vous recontacter.";
-    setErrors(errs);
-    if (Object.keys(errs).length) {
-      const first = e.currentTarget.querySelector<HTMLElement>(`[name="${Object.keys(errs)[0]}"]`);
-      first?.focus();
-      return;
-    }
-
-    const prest = services.find((s) => s.slug === v("prestation"))?.title ?? "Autre / je ne sais pas";
-    const body = [
-      `Nom : ${v("nom")}`,
-      `Téléphone : ${v("telephone")}`,
-      `E-mail : ${v("email") || "—"}`,
-      `Véhicule : ${v("marque")} ${v("modele")} ${v("annee")}`.trim(),
-      `Prestation : ${prest}`,
-      `Adresse d'intervention : ${v("ville") || "—"}`,
-      `Date souhaitée : ${v("date") || "—"}`,
-      "",
-      v("description"),
-    ].join("\n");
-    const subject = `Demande de devis — ${v("marque")} ${v("modele")}`;
-    window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+  if (state.ok) {
+    return (
+      <div className="ok" role="status">
+        <strong style={{ display: "block", fontSize: 20, marginBottom: 6 }}>Demande envoyée</strong>
+        {state.message}
+        <br />
+        Pour une urgence : <a href={site.phoneHref}>{site.phone}</a>
+      </div>
+    );
   }
 
-  const field = (name: string, label: string, opts: { required?: boolean; full?: boolean; type?: string; auto?: string; ph?: string } = {}) => (
-    <div className={`field${opts.full ? " full" : ""}`}>
+  const describe = (name: string) => (err[name] ? { "aria-invalid": true, "aria-describedby": `${name}-err` } : {});
+  const errEl = (name: string) =>
+    err[name] ? (
+      <span className="err" id={`${name}-err`}>
+        {err[name]}
+      </span>
+    ) : null;
+
+  const field = (
+    name: string,
+    label: string,
+    o: { required?: boolean; type?: string; auto?: string; ph?: string } = {},
+  ) => (
+    <div className="field">
       <label htmlFor={name}>
-        {label} {opts.required && <i aria-hidden="true">*</i>}
+        {label} {o.required && <i aria-hidden="true">*</i>}
       </label>
       <input
         id={name}
         name={name}
-        type={opts.type ?? "text"}
-        autoComplete={opts.auto}
-        placeholder={opts.ph}
-        required={opts.required}
-        aria-invalid={errors[name] ? true : undefined}
-        aria-describedby={errors[name] ? `${name}-err` : undefined}
+        type={o.type ?? "text"}
+        autoComplete={o.auto}
+        placeholder={o.ph}
+        required={o.required}
+        defaultValue={v[name] ?? ""}
+        {...describe(name)}
       />
-      {errors[name] && (
-        <span className="err" id={`${name}-err`}>
-          {errors[name]}
-        </span>
-      )}
+      {errEl(name)}
     </div>
   );
 
   return (
-    <form className="form" onSubmit={handleSubmit} noValidate>
+    <form ref={formRef} className="form" action={action} noValidate>
+      {state.message && !state.ok && (
+        <p className="ok" role="alert" style={{ borderColor: "#B3261E" }}>
+          {state.message}
+        </p>
+      )}
+
+      {/* Piège à robots : invisible pour les visiteurs */}
+      <div aria-hidden="true" style={{ position: "absolute", left: "-9999px" }}>
+        <label htmlFor="site_web">Ne pas remplir</label>
+        <input id="site_web" name="site_web" tabIndex={-1} autoComplete="off" />
+      </div>
+
       <fieldset>
         <legend>Vos coordonnées</legend>
         {field("nom", "Nom et prénom", { required: true, auto: "name" })}
@@ -102,7 +102,7 @@ export default function QuoteForm() {
         {field("annee", "Année", { type: "number", ph: "2016" })}
         <div className="field">
           <label htmlFor="prestation">Prestation</label>
-          <select id="prestation" name="prestation" ref={selectRef} defaultValue="">
+          <select id="prestation" name="prestation" ref={selectRef} defaultValue={v.prestation ?? ""} {...describe("prestation")}>
             <option value="">Autre / je ne sais pas</option>
             {services.map((s) => (
               <option key={s.slug} value={s.slug}>
@@ -110,6 +110,7 @@ export default function QuoteForm() {
               </option>
             ))}
           </select>
+          {errEl("prestation")}
         </div>
       </fieldset>
 
@@ -123,43 +124,29 @@ export default function QuoteForm() {
             id="description"
             name="description"
             placeholder="Ex. : bruit au freinage à l'avant depuis une semaine, voyant moteur allumé…"
-            aria-invalid={errors.description ? true : undefined}
-            aria-describedby={errors.description ? "description-err" : undefined}
+            defaultValue={v.description ?? ""}
+            {...describe("description")}
           />
-          {errors.description && (
-            <span className="err" id="description-err">
-              {errors.description}
-            </span>
-          )}
+          {errEl("description")}
         </div>
-        {field("date", "Date souhaitée pour l'intervention", { type: "date" })}
+        {field("date_souhaitee", "Date souhaitée pour l'intervention", { type: "date" })}
       </fieldset>
 
       <label className="consent">
-        <input type="checkbox" name="consent" aria-invalid={errors.consent ? true : undefined} />
+        <input type="checkbox" name="consent" {...describe("consent")} />
         <span>
           J&apos;accepte que mes informations soient utilisées pour traiter ma demande de devis.{" "}
           <a href="/confidentialite">Politique de confidentialité</a>
-          {errors.consent && (
-            <span className="err" style={{ display: "block" }}>
-              {errors.consent}
-            </span>
-          )}
+          {errEl("consent")}
         </span>
       </label>
 
       <div className="submit">
-        <button type="submit">Envoyer ma demande →</button>
+        <button type="submit" disabled={pending}>
+          {pending ? "Envoi en cours…" : "Envoyer ma demande →"}
+        </button>
         <span className="note">Devis gratuit et sans engagement. Pour une urgence, appelez le {site.phone}.</span>
       </div>
-
-      {sent && (
-        <p className="ok" role="status">
-          Votre messagerie s&apos;est ouverte avec la demande pré-remplie : il ne reste qu&apos;à l&apos;envoyer. Si
-          rien ne s&apos;est ouvert, écrivez à <a href={`mailto:${site.email}`}>{site.email}</a> ou appelez le{" "}
-          {site.phone}.
-        </p>
-      )}
     </form>
   );
 }

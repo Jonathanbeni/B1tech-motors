@@ -32,7 +32,8 @@ npm run lint       # vérifie la qualité du code
 | `/zone-intervention` | Carte et départements |
 | `/galerie` | Emplacements pour les photos d'interventions |
 | `/contact` | Coordonnées |
-| `/devis` | Formulaire de demande de devis |
+| `/devis` | Formulaire de demande de devis (enregistré dans Supabase) |
+| `/admin` | Back-office de Christophe : demandes de devis |
 | `/mentions-legales`, `/confidentialite`, `/cgv` | Modèles à compléter |
 
 ## Modifier le contenu
@@ -48,8 +49,22 @@ npm run lint       # vérifie la qualité du code
 - [ ] Vraies photos (voiture, portrait, galerie)
 - [ ] `NEXT_PUBLIC_SITE_URL` avec le vrai nom de domaine (fichier `.env.local`, voir `.env.example`)
 
+## Activer les devis en ligne et le back-office (Supabase)
+
+1. Créer un compte et un projet sur **supabase.com** (région Europe, mot de passe de base à garder précieusement).
+2. **SQL Editor → New query** : coller tout le contenu de `supabase/schema.sql` → **Run**.
+3. **Project Settings → API Keys** : copier l'URL du projet, la clé *publishable* et la clé *secret*.
+4. Copier `.env.example` en `.env.local` et coller ces trois valeurs. Relancer `npm run dev`.
+5. **Authentication → Users → Add user** : créer le compte de Christophe (e-mail + mot de passe, cocher « Auto confirm »).
+6. **SQL Editor** : exécuter la ligne indiquée à la fin de `schema.sql` pour lui donner le rôle admin.
+7. Tester : envoyer une demande sur `/devis`, puis se connecter sur `/admin`.
+
+E-mails de notification (facultatif) : créer un compte **resend.com**, ajouter `RESEND_API_KEY` dans `.env.local`.
+Sans domaine vérifié chez Resend, les e-mails de test ne peuvent partir que vers l'adresse du compte Resend.
+
 ## Mettre en ligne (Vercel)
 
 1. Envoyer le projet sur GitHub.
 2. Sur vercel.com : « Add New Project » → importer le dépôt → « Deploy ».
-3. Ajouter le nom de domaine dans les réglages du projet Vercel.
+3. Dans **Settings → Environment Variables**, ajouter les mêmes variables que dans `.env.local`.
+4. Ajouter le nom de domaine dans les réglages du projet Vercel.
