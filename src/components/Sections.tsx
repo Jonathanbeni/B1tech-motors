@@ -1,4 +1,6 @@
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
+import { servicePhotos } from "@/lib/photos";
 import { GEAR_PATH } from "@/lib/gear";
 import { faq, guarantees, services, site, steps } from "@/lib/site";
 import { Arrow, Check, GuaranteeGlyph, ServiceGlyph } from "./Icons";
@@ -21,14 +23,18 @@ export function PageHero({
   title,
   sub,
   crumb,
+  image,
 }: {
   label: string;
   title: React.ReactNode;
   sub?: React.ReactNode;
   crumb: string;
+  /** Photo de fond facultative (sinon : engrenage dessiné) */
+  image?: StaticImageData;
 }) {
   return (
-    <section className="phero">
+    <section className={`phero${image ? " has-img" : ""}`}>
+      {image && <Image className="phero-img" src={image} alt="" fill sizes="100vw" placeholder="blur" loading="eager" />}
       <div className="in-w">
         <p className="crumb">
           <Link href="/">Accueil</Link>
@@ -40,6 +46,7 @@ export function PageHero({
         {sub && <p className="sub">{sub}</p>}
       </div>
       {/* Visuel technique (engrenage + cotes) pour habiller la droite de l'en-tête */}
+      {!image && (
       <svg className="phero-art" viewBox="-300 -300 600 600" aria-hidden="true">
         <defs>
           <linearGradient id="ph-st" x1="0" y1="0" x2="1" y2="1">
@@ -66,6 +73,7 @@ export function PageHero({
         <path d="M-280 -40 A 290 290 0 0 1 120 -264" fill="none" stroke="#E5431A" strokeWidth="3" />
         <circle cx="-280" cy="-40" r="6" fill="#E5431A" />
       </svg>
+      )}
     </section>
   );
 }
@@ -74,8 +82,13 @@ export function PageHero({
 export function ServiceCards() {
   return (
     <div className="cards">
-      {services.map((s, i) => (
-        <Link className="cd" key={s.slug} href={`/prestations#${s.slug}`} aria-label={`${s.title} : en savoir plus`}>
+      {services.map((s, i) => {
+        const photo = servicePhotos[s.slug];
+        return (
+        <Link className={`cd${photo ? " has-img" : ""}`} key={s.slug} href={`/prestations#${s.slug}`} aria-label={`${s.title} : en savoir plus`}>
+          {photo && (
+            <Image className="cd-img" src={photo.src} alt="" fill sizes="(max-width: 520px) 100vw, (max-width: 1080px) 50vw, 300px" placeholder="blur" />
+          )}
           <span className="n">{String(i + 1).padStart(2, "0")}</span>
           <h3>{s.title}</h3>
           <p>{s.short}</p>
@@ -83,11 +96,14 @@ export function ServiceCards() {
           <span className="ar">
             <Arrow />
           </span>
-          <span className="pg">
-            <ServiceGlyph icon={s.icon} />
-          </span>
+          {!photo && (
+            <span className="pg">
+              <ServiceGlyph icon={s.icon} />
+            </span>
+          )}
         </Link>
-      ))}
+        );
+      })}
     </div>
   );
 }

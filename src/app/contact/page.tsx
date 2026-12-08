@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { photos } from "@/lib/photos";
 import { GoLink, PageHero } from "@/components/Sections";
 import { site } from "@/lib/site";
 
@@ -12,6 +13,7 @@ export default function Contact() {
   return (
     <>
       <PageHero
+        image={photos.atelier}
         crumb="Contact"
         label="Contact"
         title={

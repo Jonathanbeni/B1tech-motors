@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { photos } from "@/lib/photos";
 import { Check } from "@/components/Icons";
 import { CtaBand, PageHero, Steps } from "@/components/Sections";
 
@@ -19,6 +20,7 @@ export default function Tarifs() {
   return (
     <>
       <PageHero
+        image={photos.console}
         crumb="Tarifs & devis"
         label="Tarifs & devis"
         title={

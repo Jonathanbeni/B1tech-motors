@@ -100,3 +100,9 @@ Vérifie toujours avec `npm run build` et `npm run lint` avant de dire qu'une é
 - `src/app/devis/actions.ts` : Server Action `submitQuote` (validation, insertion, e-mail Resend facultatif, piège à robots)
 - `src/app/admin/` : connexion, liste des demandes filtrable par statut, changement de statut + note interne
 - Avec cacheComponents : toute lecture de session/cookies se fait DANS un `<Suspense>`
+
+## Photos
+- Fichiers dans `src/assets/photos/`, déclarés dans `src/lib/photos.ts` (import statique → `next/image` avec flou de chargement)
+- `servicePhotos` : photo par prestation (clé = slug). Sans photo, la carte garde son pictogramme.
+- `PageHero` accepte `image` (photo de fond). Photos actuelles : Pexels (libres de droits), à remplacer par les vraies.
+- Ne jamais présenter une photo de banque d'images comme étant Christophe ou ses réalisations (galerie = vraies photos uniquement).

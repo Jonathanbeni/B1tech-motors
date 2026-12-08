@@ -1,8 +1,8 @@
 import Link from "next/link";
-import HeroArt from "@/components/HeroArt";
-import AboutArt from "@/components/AboutArt";
+import Image from "next/image";
 import ZoneMap from "@/components/ZoneMap";
 import { Badges, Faq, GoLink, ServiceCards, Steps, TrustStrip } from "@/components/Sections";
+import { photos } from "@/lib/photos";
 import { site } from "@/lib/site";
 
 export default function Home() {
@@ -41,9 +41,24 @@ export default function Home() {
               </a>
             </div>
           </div>
-          <div className="art" aria-hidden="true">
-            <HeroArt />
-          </div>
+          <figure className="hero-photo">
+            <Image
+              src={photos.hero}
+              alt="Mains d'un mécanicien resserrant un collier sur un moteur, capot ouvert"
+              fill
+              sizes="(max-width: 980px) 100vw, 46vw"
+              placeholder="blur"
+              loading="eager"
+              fetchPriority="high"
+            />
+            <svg className="hp-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 18 C30 6 70 4 100 20" fill="none" stroke="#E5431A" strokeWidth="0.5" vectorEffect="non-scaling-stroke" />
+            </svg>
+            <figcaption className="hp-tag">
+              <span>Intervention</span>
+              <b>à domicile ou au travail</b>
+            </figcaption>
+          </figure>
         </div>
         <TrustStrip />
       </section>
@@ -74,14 +89,13 @@ export default function Home() {
           </div>
           <div className="abr">
           <figure className="pic" style={{ margin: 0 }}>
-            <AboutArt />
+            <Image src={photos.about} alt="Moteur d'une voiture en cours de contrôle, capot ouvert" fill sizes="(max-width: 700px) 100vw, 45vw" placeholder="blur" />
             <span className="lbl">
               Entretien
               <br />
               Réparation
               <br />À domicile
             </span>
-            <figcaption className="tag">Illustration provisoire — à remplacer par une photo de votre véhicule atelier</figcaption>
           </figure>
           <div className="nums">
             <dl>

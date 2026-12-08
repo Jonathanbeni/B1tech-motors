@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import { photos, servicePhotos } from "@/lib/photos";
 import { ServiceGlyph } from "@/components/Icons";
 import { CtaBand, PageHero } from "@/components/Sections";
 import { services } from "@/lib/site";
@@ -14,6 +16,7 @@ export default function Prestations() {
   return (
     <>
       <PageHero
+        image={photos.atelier}
         crumb="Prestations"
         label="Mes prestations"
         title={
@@ -40,11 +43,18 @@ export default function Prestations() {
                 Demander un devis →
               </Link>
             </div>
-            <ul>
-              {s.items.map((it) => (
-                <li key={it}>{it}</li>
-              ))}
-            </ul>
+            <div>
+              {servicePhotos[s.slug] && (
+                <figure className="svc-img">
+                  <Image src={servicePhotos[s.slug]!.src} alt={servicePhotos[s.slug]!.alt} fill sizes="(max-width: 900px) 100vw, 40vw" placeholder="blur" />
+                </figure>
+              )}
+              <ul>
+                {s.items.map((it) => (
+                  <li key={it}>{it}</li>
+                ))}
+              </ul>
+            </div>
           </article>
         ))}
       </section>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import QuoteForm from "@/components/QuoteForm";
+import { photos } from "@/lib/photos";
 import { PageHero } from "@/components/Sections";
 import { site } from "@/lib/site";
 
@@ -12,6 +13,7 @@ export default function Devis() {
   return (
     <>
       <PageHero
+        image={photos.console}
         crumb="Devis"
         label="Devis gratuit"
         title={
