@@ -2,7 +2,7 @@ import Link from "next/link";
 import { signOut } from "./actions";
 
 /** Barre du back-office : titre, onglets, déconnexion */
-export default function AdminNav({ current, title }: { current: "devis" | "agenda"; title: string }) {
+export default function AdminNav({ current, title }: { current: "devis" | "messages" | "agenda"; title: string }) {
   return (
     <div className="adm-top">
       <div>
@@ -11,6 +11,9 @@ export default function AdminNav({ current, title }: { current: "devis" | "agend
         <nav className="adm-sections" aria-label="Sections du back-office">
           <Link href="/admin" aria-current={current === "devis" ? "page" : undefined}>
             Demandes de devis
+          </Link>
+          <Link href="/admin/messages" aria-current={current === "messages" ? "page" : undefined}>
+            Messages
           </Link>
           <Link href="/admin/agenda" aria-current={current === "agenda" ? "page" : undefined}>
             Agenda &amp; horaires

@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { photos } from "@/lib/photos";
 import { GoLink, PageHero } from "@/components/Sections";
+import { photos } from "@/lib/photos";
 import { site } from "@/lib/site";
+import ContactForm from "./ContactForm";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: `Contactez B1 Tech Motors au ${site.phone} ou par e-mail. Mécanicien à domicile à Bourg-en-Bresse et 50 km autour.`,
+  description: `Contactez B1 Tech Motors au ${site.phone} ou par message. Mécanicien à domicile à ${site.city} et ${site.radiusKm} km autour.`,
 };
 
 export default function Contact() {
@@ -23,67 +24,61 @@ export default function Contact() {
             <span className="o">votre voiture</span>
           </>
         }
-        sub="Par téléphone, c'est le plus rapide. Vous pouvez aussi m'écrire ou remplir le formulaire de devis."
+        sub="Une question, un conseil, une panne ? Écrivez-moi ou appelez-moi : je vous réponds rapidement."
       />
 
       <section className="sec light">
-        <div className="in-w two">
+        <div className="in-w form-grid">
           <div>
-            <span className="lbl">[ Coordonnées ]</span>
-            <ul className="checks" style={{ marginTop: 24 }}>
-              <li>
-                <span />
-                <span>
-                  <b>Téléphone</b>
-                  <br />
-                  <a href={site.phoneHref} style={{ fontSize: 26, fontWeight: 600, color: "#111", textDecoration: "none" }}>
+            <span className="lbl">[ Envoyer un message ]</span>
+            <h2 className="H" style={{ margin: "18px 0 28px", fontSize: "clamp(28px,3vw,42px)" }}>
+              Écrivez-moi
+            </h2>
+            <ContactForm />
+          </div>
+
+          <aside className="aside-card" aria-label="Coordonnées">
+            <h2>Coordonnées</h2>
+            <dl>
+              <div>
+                <dt>Téléphone</dt>
+                <dd>
+                  <a href={site.phoneHref} style={{ fontSize: 24, fontWeight: 600 }}>
                     {site.phone}
                   </a>
-                </span>
-              </li>
-              <li>
-                <span />
-                <span>
-                  <b>E-mail</b>
-                  <br />
+                </dd>
+              </div>
+              <div>
+                <dt>E-mail</dt>
+                <dd>
                   <a href={`mailto:${site.email}`}>{site.email}</a>
-                </span>
-              </li>
-              <li>
-                <span />
-                <span>
-                  <b>Horaires</b>
-                  <br />
+                </dd>
+              </div>
+              <div>
+                <dt>Horaires</dt>
+                <dd>
                   {site.hours.map((h) => (
                     <span key={h.days} style={{ display: "block" }}>
                       {h.days} : {h.time}
                     </span>
                   ))}
-                </span>
-              </li>
-              <li>
-                <span />
-                <span>
-                  <b>Secteur</b>
-                  <br />
-                  {site.city} et {site.radiusKm} km autour — {site.departments.join(", ")}.{" "}
+                </dd>
+              </div>
+              <div>
+                <dt>Secteur</dt>
+                <dd>
+                  {site.city} et {site.radiusKm} km — {site.departments.join(", ")}.{" "}
                   <Link href="/zone-intervention">Voir la zone</Link>
-                </span>
-              </li>
-            </ul>
-          </div>
-          <div className="aside-card">
-            <h2>Demande de devis</h2>
-            <p style={{ color: "#B5BBBF", margin: "0 0 26px" }}>
-              Indiquez votre véhicule et votre besoin : je reviens vers vous avec un devis gratuit, sans engagement.
-            </p>
-            <GoLink href="/devis">Remplir le formulaire</GoLink>
-            <p style={{ color: "#B5BBBF", margin: "26px 0 18px" }}>Vous savez déjà ce qu&apos;il vous faut ?</p>
-            <GoLink href="/rendez-vous">Réserver un créneau</GoLink>
-          </div>
+                </dd>
+              </div>
+            </dl>
+            <div style={{ display: "grid", gap: 14, marginTop: 30 }}>
+              <GoLink href="/rendez-vous">Réserver un créneau</GoLink>
+              <GoLink href="/devis">Demander un devis</GoLink>
+            </div>
+          </aside>
         </div>
       </section>
-
     </>
   );
 }

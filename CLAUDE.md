@@ -115,3 +115,10 @@ Vérifie toujours avec `npm run build` et `npm run lint` avant de dire qu'une é
 - `/rendez-vous` : choix jour → créneau → formulaire ; Server Action `bookAppointment` revérifie le créneau côté serveur
 - Statuts : demande → confirme → termine (ou annule). Christophe confirme depuis `/admin/agenda`
 - `/admin/agenda` : RDV par jour, statut + note, horaires de la semaine, jours fermés
+
+## Messages de contact + galerie (fait)
+- `supabase/installation-complete.sql` = schema + rendez-vous + messages (à exécuter en une fois) ; guide : `INSTALLATION.md`
+- `/contact` : `ContactForm` + Server Action `sendMessage` → table `contact_messages` ET/OU e-mail Resend
+  (chaque formulaire fonctionne avec Resend seul, Supabase seul, ou les deux)
+- `/admin/messages` : boîte de réception (lu / non lu / archives)
+- Galerie : `src/lib/gallery.ts` + `src/components/Gallery.tsx` (visionneuse `<dialog>`), photos Pexels marquées « Photos d'illustration »

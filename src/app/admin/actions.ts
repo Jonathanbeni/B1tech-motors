@@ -93,3 +93,20 @@ export async function removeBlockedDay(formData: FormData) {
   await admin.supabase.from("blocked_days").delete().eq("day", day);
   refresh();
 }
+
+// =====================================================================
+// Messages de contact
+// =====================================================================
+
+/** Marque un message comme lu / non lu, ou l'archive */
+export async function updateMessage(formData: FormData) {
+  const admin = await getAdmin();
+  if (!admin) return;
+  const id = String(formData.get("id") ?? "");
+  const op = String(formData.get("op") ?? "");
+  const patch =
+    op === "lu" ? { lu: true } : op === "non_lu" ? { lu: false } : op === "archiver" ? { archive: true, lu: true } : op === "restaurer" ? { archive: false } : null;
+  if (!id || !patch) return;
+  await admin.supabase.from("contact_messages").update(patch).eq("id", id);
+  refresh();
+}

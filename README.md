@@ -30,11 +30,12 @@ npm run lint       # vérifie la qualité du code
 | `/prestations` | Les 6 prestations détaillées |
 | `/tarifs` | Devis gratuit, engagements, 4 étapes |
 | `/zone-intervention` | Carte et départements |
-| `/galerie` | Emplacements pour les photos d'interventions |
-| `/contact` | Coordonnées |
+| `/galerie` | Galerie photo avec agrandissement plein écran |
+| `/contact` | Coordonnées + formulaire de message pour Christophe |
 | `/devis` | Formulaire de demande de devis (enregistré dans Supabase) |
 | `/rendez-vous` | Réservation d'un créneau en ligne |
 | `/admin` | Back-office de Christophe : demandes de devis |
+| `/admin/messages` | Boîte de réception des messages de contact |
 | `/admin/agenda` | Agenda des rendez-vous, horaires, jours fermés |
 | `/mentions-legales`, `/confidentialite`, `/cgv` | Modèles à compléter |
 
@@ -51,7 +52,12 @@ npm run lint       # vérifie la qualité du code
 - [ ] Vraies photos (voiture, portrait, galerie)
 - [ ] `NEXT_PUBLIC_SITE_URL` avec le vrai nom de domaine (fichier `.env.local`, voir `.env.example`)
 
-## Activer les devis en ligne et le back-office (Supabase)
+## Activer les formulaires et le back-office
+
+**Guide pas à pas complet : voir [`INSTALLATION.md`](INSTALLATION.md)** (e-mails Resend, base Supabase, Vercel).
+Résumé ci-dessous.
+
+### Supabase
 
 1. Créer un compte et un projet sur **supabase.com** (région Europe, mot de passe de base à garder précieusement).
 2. **SQL Editor → New query** : coller tout le contenu de `supabase/schema.sql` → **Run**.

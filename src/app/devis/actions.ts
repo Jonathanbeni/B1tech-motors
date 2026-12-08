@@ -28,32 +28,22 @@ export async function submitQuote(_prev: QuoteFormState, formData: FormData): Pr
     return { ok: false, errors, values, message: "Merci de corriger les champs indiqués." };
   }
 
-  if (!supabaseConfigured) {
-    return {
-      ok: false,
-      values,
-      message: `L'envoi en ligne n'est pas encore activé. Appelez le ${site.phone} ou écrivez à ${site.email}.`,
-    };
-  }
-
   const { consent: _consent, ...data } = parsed.data;
   void _consent;
-  const { error } = await createAdminClient().from("quote_requests").insert(data);
 
-  if (error) {
-    console.error("Enregistrement du devis impossible :", error.message);
-    return {
-      ok: false,
-      values,
-      message: `Un problème technique a empêché l'envoi. Appelez le ${site.phone}, ou réessayez dans quelques minutes.`,
-    };
+  // 1) Enregistrement dans la base (si Supabase est configuré)
+  let saved = false;
+  if (supabaseConfigured) {
+    const { error } = await createAdminClient().from("quote_requests").insert(data);
+    if (error) console.error("Enregistrement du devis impossible :", error.message);
+    else saved = true;
   }
 
-  // E-mail à Christophe (facultatif : seulement si RESEND_API_KEY est défini)
+  // 2) E-mail à Christophe (si Resend est configuré) — fonctionne même sans base de données
+  let mailed = false;
   if (process.env.RESEND_API_KEY) {
     try {
-      const resend = new Resend(process.env.RESEND_API_KEY);
-      await resend.emails.send({
+      const { error } = await new Resend(process.env.RESEND_API_KEY).emails.send({
         from: process.env.RESEND_FROM ?? "B1 Tech Motors <onboarding@resend.dev>",
         to: process.env.QUOTE_NOTIFY_TO ?? site.email,
         replyTo: data.email,
@@ -69,13 +59,24 @@ export async function submitQuote(_prev: QuoteFormState, formData: FormData): Pr
           "",
           data.description,
           "",
-          `Voir toutes les demandes : ${site.url}/admin`,
+          saved ? `Voir toutes les demandes : ${site.url}/admin` : "",
         ].join("\n"),
       });
+      mailed = !error;
+      if (error) console.error("E-mail de notification non envoyé :", error.message);
     } catch (e) {
-      // La demande est enregistrée : un échec d'e-mail ne doit pas bloquer le visiteur.
       console.error("E-mail de notification non envoyé :", e);
     }
+  }
+
+  if (!saved && !mailed) {
+    return {
+      ok: false,
+      values,
+      message: supabaseConfigured || process.env.RESEND_API_KEY
+        ? `Un problème technique a empêché l'envoi. Appelez le ${site.phone}, ou réessayez dans quelques minutes.`
+        : `L'envoi en ligne n'est pas encore activé. Appelez le ${site.phone} ou écrivez à ${site.email}.`,
+    };
   }
 
   return {
