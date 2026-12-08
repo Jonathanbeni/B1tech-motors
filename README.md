@@ -33,7 +33,9 @@ npm run lint       # vérifie la qualité du code
 | `/galerie` | Emplacements pour les photos d'interventions |
 | `/contact` | Coordonnées |
 | `/devis` | Formulaire de demande de devis (enregistré dans Supabase) |
+| `/rendez-vous` | Réservation d'un créneau en ligne |
 | `/admin` | Back-office de Christophe : demandes de devis |
+| `/admin/agenda` | Agenda des rendez-vous, horaires, jours fermés |
 | `/mentions-legales`, `/confidentialite`, `/cgv` | Modèles à compléter |
 
 ## Modifier le contenu
@@ -58,6 +60,7 @@ npm run lint       # vérifie la qualité du code
 5. **Authentication → Users → Add user** : créer le compte de Christophe (e-mail + mot de passe, cocher « Auto confirm »).
 6. **SQL Editor** : exécuter la ligne indiquée à la fin de `schema.sql` pour lui donner le rôle admin.
 7. Tester : envoyer une demande sur `/devis`, puis se connecter sur `/admin`.
+8. **Rendez-vous** : dans SQL Editor, exécuter aussi `supabase/rendez-vous.sql`. Les créneaux apparaissent sur `/rendez-vous` ; l'agenda et les horaires se gèrent dans `/admin/agenda`.
 
 E-mails de notification (facultatif) : créer un compte **resend.com**, ajouter `RESEND_API_KEY` dans `.env.local`.
 Sans domaine vérifié chez Resend, les e-mails de test ne peuvent partir que vers l'adresse du compte Resend.

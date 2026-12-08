@@ -78,6 +78,8 @@ export default function Contact() {
               Indiquez votre véhicule et votre besoin : je reviens vers vous avec un devis gratuit, sans engagement.
             </p>
             <GoLink href="/devis">Remplir le formulaire</GoLink>
+            <p style={{ color: "#B5BBBF", margin: "26px 0 18px" }}>Vous savez déjà ce qu&apos;il vous faut ?</p>
+            <GoLink href="/rendez-vous">Réserver un créneau</GoLink>
           </div>
         </div>
       </section>

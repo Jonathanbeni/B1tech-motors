@@ -144,8 +144,11 @@ export function CtaBand({ title = "Une panne, un entretien à prévoir ?" }: { t
       <div className="in-w">
         <h2>{title}</h2>
         <div className="acts">
-          <Link className="btn-w" href="/devis">
-            Demander un devis gratuit <Arrow className="i20" />
+          <Link className="btn-w" href="/rendez-vous">
+            Prendre rendez-vous <Arrow className="i20" />
+          </Link>
+          <Link className="btn-k" href="/devis">
+            Devis gratuit
           </Link>
           <a className="btn-k" href={site.phoneHref}>
             {site.phone}

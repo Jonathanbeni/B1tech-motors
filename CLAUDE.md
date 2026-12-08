@@ -63,7 +63,7 @@ Admin : `/admin` (vue du jour), `/admin/demandes`, `/admin/devis`, `/admin/agend
    créer les pages publiques, déployer sur Vercel.
 2. ✅ **Devis** (FAIT — reste à tester avec le vrai projet Supabase) : formulaire `/devis` enregistré dans Supabase + e-mail à Christophe + `/admin/demandes`.
 3. **Comptes clients** : inscription/connexion, profil, véhicules, historique ; RLS.
-4. **Rendez-vous** : disponibilités, réservation de créneau après devis accepté, e-mails de confirmation et rappel.
+4. ✅ **Rendez-vous** (FAIT — reste à tester avec Supabase) : disponibilités, réservation de créneau après devis accepté, e-mails de confirmation et rappel.
 5. **Paiement** : Stripe Checkout (acompte / solde), webhooks, factures PDF numérotées.
 6. **Finitions** : RGPD (consentement, suppression de compte, export), SEO local (balises, sitemap,
    données structurées AutoRepair), accessibilité, tests, performances.
@@ -107,3 +107,11 @@ Vérifie toujours avec `npm run build` et `npm run lint` avant de dire qu'une é
 - Héros de l'accueil : grande photo d'intérieur (`hero-interieur.jpg`, logos de marque estompés), texte par-dessus
 - `PageHero` accepte `image` (photo de fond). Photos actuelles : Pexels (libres de droits), à remplacer par les vraies.
 - Ne jamais présenter une photo de banque d'images comme étant Christophe ou ses réalisations (galerie = vraies photos uniquement).
+
+## Étape 4 (faite) — rendez-vous en ligne
+- SQL : `supabase/rendez-vous.sql` (availability_rules, blocked_days, appointments + index unique anti-double réservation)
+- `src/lib/booking.ts` : calcul des créneaux (fonctions pures, fuseau Europe/Paris, config durée/délai) — tests : `npm test`
+- `src/lib/booking-server.ts` : lecture des disponibilités (clé secrète, ne renvoie que des horaires)
+- `/rendez-vous` : choix jour → créneau → formulaire ; Server Action `bookAppointment` revérifie le créneau côté serveur
+- Statuts : demande → confirme → termine (ou annule). Christophe confirme depuis `/admin/agenda`
+- `/admin/agenda` : RDV par jour, statut + note, horaires de la semaine, jours fermés

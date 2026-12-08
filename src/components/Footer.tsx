@@ -22,8 +22,8 @@ export default function Footer() {
               Entretien, réparation et diagnostic automobile à domicile ou sur votre lieu de travail, par{" "}
               {site.owner}, mécanicien de maintenance automobile diplômé.
             </p>
-            <Link className="foot-cta" href="/devis">
-              Demander un devis gratuit →
+            <Link className="foot-cta" href="/rendez-vous">
+              Prendre rendez-vous en ligne →
             </Link>
           </div>
 
@@ -35,6 +35,9 @@ export default function Footer() {
                   <Link href={n.href}>{n.label}</Link>
                 </li>
               ))}
+              <li>
+                <Link href="/rendez-vous">Prendre rendez-vous</Link>
+              </li>
               <li>
                 <Link href="/galerie">Galerie</Link>
               </li>

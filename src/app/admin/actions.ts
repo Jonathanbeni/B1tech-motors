@@ -41,3 +41,55 @@ export async function updateQuote(formData: FormData) {
   await admin.supabase.from("quote_requests").update({ statut, note_interne: note || null }).eq("id", id);
   refresh();
 }
+
+// =====================================================================
+// Agenda (rendez-vous)
+// =====================================================================
+
+const APPT_STATUSES = ["demande", "confirme", "annule", "termine"];
+
+/** Change le statut et/ou la note d'un rendez-vous */
+export async function updateAppointment(formData: FormData) {
+  const admin = await getAdmin();
+  if (!admin) return;
+  const id = String(formData.get("id") ?? "");
+  const statut = String(formData.get("statut") ?? "");
+  const note = String(formData.get("note_interne") ?? "").slice(0, 2000);
+  if (!id || !APPT_STATUSES.includes(statut)) return;
+  await admin.supabase.from("appointments").update({ statut, note_interne: note || null }).eq("id", id);
+  refresh();
+}
+
+/** Enregistre les horaires de travail (un formulaire pour les 7 jours) */
+export async function saveRules(formData: FormData) {
+  const admin = await getAdmin();
+  if (!admin) return;
+  const time = /^([01]\d|2[0-3]):[0-5]\d$/;
+  const rows = [1, 2, 3, 4, 5, 6, 7].map((weekday) => ({
+    weekday,
+    active: formData.get(`active_${weekday}`) === "on",
+    start_time: String(formData.get(`start_${weekday}`) ?? "09:30"),
+    end_time: String(formData.get(`end_${weekday}`) ?? "17:30"),
+  }));
+  if (rows.some((r) => !time.test(r.start_time) || !time.test(r.end_time) || r.end_time <= r.start_time)) return;
+  await admin.supabase.from("availability_rules").upsert(rows);
+  refresh();
+}
+
+export async function addBlockedDay(formData: FormData) {
+  const admin = await getAdmin();
+  if (!admin) return;
+  const day = String(formData.get("day") ?? "");
+  const reason = String(formData.get("reason") ?? "").slice(0, 200);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return;
+  await admin.supabase.from("blocked_days").upsert({ day, reason: reason || null });
+  refresh();
+}
+
+export async function removeBlockedDay(formData: FormData) {
+  const admin = await getAdmin();
+  if (!admin) return;
+  const day = String(formData.get("day") ?? "");
+  await admin.supabase.from("blocked_days").delete().eq("day", day);
+  refresh();
+}

@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { getAdmin } from "@/lib/auth";
 import { serviceLabel, STATUSES, statusLabel } from "@/lib/quotes";
 import { supabaseConfigured } from "@/lib/supabase/server";
+import AdminNav from "./AdminNav";
 import { signOut, updateQuote } from "./actions";
 
 export const metadata: Metadata = { title: "Back-office — demandes de devis", robots: { index: false } };
@@ -79,15 +80,7 @@ async function Dashboard({ searchParams }: { searchParams: PageProps<"/admin">["
 
   return (
     <>
-      <div className="adm-top">
-        <div>
-          <span className="lbl">[ Back-office ]</span>
-          <h1>Demandes de devis</h1>
-        </div>
-        <form action={signOut}>
-          <button className="adm-btn ghosty">Se déconnecter</button>
-        </form>
-      </div>
+      <AdminNav current="devis" title="Demandes de devis" />
 
       <nav className="adm-tabs" aria-label="Filtrer par statut">
         <Link href="/admin" aria-current={!filter ? "page" : undefined}>

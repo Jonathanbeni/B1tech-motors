@@ -40,7 +40,7 @@ export default function Home() {
                 lieu de travail. {site.city} et {site.radiusKm} km autour.
               </p>
               <div className="acts">
-                <GoLink href="/devis">Demander un devis gratuit</GoLink>
+                <GoLink href="/rendez-vous">Prendre rendez-vous</GoLink>
                 <a className="tel" href={site.phoneHref}>
                   <small>Ou appelez-moi</small>
                   {site.phone}
@@ -235,14 +235,14 @@ export default function Home() {
             </li>
           </ul>
         </div>
-        <Link className="cta" href="/devis">
+        <Link className="cta" href="/rendez-vous">
           <span>
-            Parlons de
+            Réservez
             <br />
-            votre voiture
+            votre créneau
           </span>
           <small>
-            <i>→</i>Demander un devis
+            <i>→</i>Prendre rendez-vous
           </small>
         </Link>
       </section>
