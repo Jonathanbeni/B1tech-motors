@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# B1 Tech Motors — site professionnel
 
-## Getting Started
+Site et future application de **B1 Tech Motors** (Christophe Bahati, mécanicien automobile itinérant).
+Next.js 16 · TypeScript · CSS sur mesure. Les étapes suivantes (Supabase, Stripe, Resend) sont décrites dans `CLAUDE.md`.
 
-First, run the development server:
+## Démarrer sur ton ordinateur
+
+Prérequis : **Node.js** (version LTS) installé.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install        # installe les dépendances (une seule fois)
+npm run dev        # lance le site en local
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Puis ouvre **http://localhost:3000** dans ton navigateur. Chaque modification enregistrée s'affiche aussitôt.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Autres commandes :
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build      # vérifie que tout compile (à faire avant chaque mise en ligne)
+npm run lint       # vérifie la qualité du code
+```
 
-## Learn More
+## Pages
 
-To learn more about Next.js, take a look at the following resources:
+| Adresse | Contenu |
+|---|---|
+| `/` | Accueil |
+| `/a-propos` | Christophe, pourquoi un mécanicien itinérant |
+| `/prestations` | Les 6 prestations détaillées |
+| `/tarifs` | Devis gratuit, engagements, 4 étapes |
+| `/zone-intervention` | Carte et départements |
+| `/galerie` | Emplacements pour les photos d'interventions |
+| `/contact` | Coordonnées |
+| `/devis` | Formulaire de demande de devis |
+| `/mentions-legales`, `/confidentialite`, `/cgv` | Modèles à compléter |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Modifier le contenu
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Coordonnées, prestations, étapes, garanties** : `src/lib/site.ts` (tout le site se met à jour)
+- **Design** : `src/app/globals.css` (couleurs dans `:root`, `--o` = rouge)
+- **Textes d'une page** : `src/app/<page>/page.tsx`
+- **Photos** : à placer dans `public/images/` (voir les commentaires dans `HeroArt.tsx` et `galerie/page.tsx`)
 
-## Deploy on Vercel
+## À compléter avant la mise en ligne
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- [ ] SIRET, statut, adresse, hébergeur, TVA dans les pages légales (repérés « À compléter » en rouge)
+- [ ] Vraies photos (voiture, portrait, galerie)
+- [ ] `NEXT_PUBLIC_SITE_URL` avec le vrai nom de domaine (fichier `.env.local`, voir `.env.example`)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Mettre en ligne (Vercel)
+
+1. Envoyer le projet sur GitHub.
+2. Sur vercel.com : « Add New Project » → importer le dépôt → « Deploy ».
+3. Ajouter le nom de domaine dans les réglages du projet Vercel.

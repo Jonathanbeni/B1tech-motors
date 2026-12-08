@@ -1,69 +1,222 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Link from "next/link";
+import HeroArt from "@/components/HeroArt";
+import AboutArt from "@/components/AboutArt";
+import ZoneMap from "@/components/ZoneMap";
+import { Badges, GoLink, ServiceCards, Steps } from "@/components/Sections";
+import { site } from "@/lib/site";
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <>
+      {/* ================= HÉROS ================= */}
+      <section className="hero">
+        <p className="side t">
+          Entretien
+          <br />
+          Réparation
+          <br />
+          Diagnostic
+          <br />
+          Dépannage
+        </p>
+        <div className="in-w hero-g">
+          <div>
+            <span className="lbl">[ Mécanique automobile à domicile ]</span>
+            <h1 className="H" style={{ marginTop: 22 }}>
+              Votre garage
+              <br />
+              <span className="g">vient à vous,</span>
+              <br />
+              <span className="o">chez vous.</span>
+            </h1>
+            <p className="sub">
+              Particulier ou professionnel, je répare et j&apos;entretiens votre voiture devant chez vous ou sur votre
+              lieu de travail. {site.city} et {site.radiusKm} km autour.
+            </p>
+            <div className="acts">
+              <GoLink href="/devis">Demander un devis gratuit</GoLink>
+              <a className="tel" href={site.phoneHref}>
+                <small>Ou appelez-moi</small>
+                {site.phone}
+              </a>
+            </div>
+          </div>
+          <div className="art" aria-hidden="true">
+            <HeroArt />
+          </div>
+        </div>
+      </section>
+
+      {/* ================= À PROPOS + CHIFFRES ================= */}
+      <section className="about in-w" aria-labelledby="t-ab">
+        <div className="ab">
+          <div className="txt">
+            <span className="lbl">[ À propos ]</span>
+            <h2 className="H" id="t-ab">
+              Plus qu&apos;un
+              <br />
+              <span className="g">garage</span>
+              <br />
+              <span className="o">mobile</span>
+            </h2>
+            <p>
+              Bonjour, je suis Christophe Bahati, mécanicien de maintenance automobile titulaire du titre
+              professionnel. Rigoureux et passionné, je tiens à un service de qualité, clair et honnête : vous voyez
+              les réparations se faire, je vous explique ce que je change et pourquoi.
+            </p>
+            <p>Mon engagement : la qualité d&apos;un garage, avec le confort d&apos;une intervention à votre porte.</p>
+            <p className="sig">Christophe</p>
+            <Link className="ghost" href="/a-propos">
+              Mon parcours <span aria-hidden="true">→</span>
+            </Link>
+            <p className="est">Titre professionnel · Mécanicien de maintenance automobile</p>
+          </div>
+          <figure className="pic" style={{ margin: 0 }}>
+            <AboutArt />
+            <span className="lbl">
+              Entretien
+              <br />
+              Réparation
+              <br />À domicile
+            </span>
+            <figcaption className="tag">Illustration provisoire — à remplacer par une photo de vous en intervention</figcaption>
+          </figure>
+          <div className="nums">
+            <dl>
+              <div>
+                <dt>
+                  {site.radiusKm}
+                  <span> km</span>
+                </dt>
+                <dd>autour de {site.city}</dd>
+              </div>
+              <div>
+                <dt>{site.departments.length}</dt>
+                <dd>départements : {site.departments.join(", ")}</dd>
+              </div>
+              <div>
+                <dt>
+                  0<span> €</span>
+                </dt>
+                <dd>de frais de remorquage</dd>
+              </div>
+              <div>
+                <dt>
+                  100<span> %</span>
+                </dt>
+                <dd>des travaux sur devis gratuit</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      {/* ================= PRESTATIONS ================= */}
+      <section className="sol in-w" aria-labelledby="t-sol">
+        <div className="sol-g">
+          <div className="intro">
+            <span className="lbl">[ Mes prestations ]</span>
+            <h2 className="H" id="t-sol" style={{ marginTop: 20, fontSize: "clamp(34px,3.8vw,58px)" }}>
+              Une solution
+              <br />
+              <span className="g">pour chaque</span>
+              <br />
+              <span className="g">panne</span>
+            </h2>
+            <p>
+              Toutes marques, avec une valise de diagnostic professionnelle et l&apos;outillage d&apos;un atelier dans
+              mon utilitaire. Votre besoin n&apos;est pas dans la liste ? On étudie votre cas ensemble.
+            </p>
+            <GoLink href="/prestations">Voir toutes les prestations</GoLink>
+          </div>
+          <ServiceCards />
+        </div>
+      </section>
+
+      {/* ================= ÉTAPES ================= */}
+      <section className="steps" aria-labelledby="t-st">
+        <div className="in-w">
+          <div className="head">
+            <div>
+              <span className="lbl">[ Tarifs &amp; devis ]</span>
+              <h2 className="H" id="t-st" style={{ marginTop: 20 }}>
+                B1 Tech Motors
+                <br />
+                <span className="g">en 4 étapes</span>
+              </h2>
+            </div>
+            <p>
+              Chaque véhicule et chaque panne sont différents. Plutôt que des tarifs génériques incomplets, je vous fais
+              un devis précis et gratuit.
+            </p>
+          </div>
+          <Steps />
+          <p className="tarif">
+            <strong>Devis gratuit avant toute intervention, prix clair et sans surprise.</strong> Aucun travail
+            n&apos;est lancé sans votre accord. <Link href="/tarifs">En savoir plus sur les tarifs</Link>
           </p>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* ================= GARANTIES ================= */}
+      <section className="gar in-w" aria-labelledby="t-gar">
+        <div className="head">
+          <span className="lbl">[ Garantie &amp; confiance ]</span>
+          <h2 className="H" id="t-gar" style={{ marginTop: 20, fontSize: "clamp(32px,3.6vw,54px)" }}>
+            Du travail <span className="g">propre et</span> <span className="o">honnête</span>
+          </h2>
         </div>
-      </main>
-    </div>
+        <Badges />
+      </section>
+
+      {/* ================= ZONE + CONTACT ================= */}
+      <section className="zone" aria-labelledby="t-z">
+        <div className="map" aria-hidden="true">
+          <ZoneMap />
+        </div>
+        <div className="zt">
+          <span className="lbl">[ Contact &amp; secteur ]</span>
+          <h2 className="H" id="t-z" style={{ marginTop: 20, fontSize: "clamp(32px,3.6vw,54px)" }}>
+            Un mécanicien
+            <br />
+            <span className="g">près de</span>
+            <br />
+            <span className="g">chez vous</span>
+          </h2>
+          <p>
+            J&apos;interviens principalement dans l&apos;Ain, le Rhône et l&apos;Isère. Au-delà de ce secteur,
+            demandez-moi : je peux très bien m&apos;adapter.
+          </p>
+          <ul>
+            <li>
+              <b>Téléphone</b>
+              <a href={site.phoneHref}>{site.phone}</a>
+            </li>
+            <li>
+              <b>E-mail</b>
+              <a href={`mailto:${site.email}`}>{site.email}</a>
+            </li>
+            <li>
+              <b>Horaires</b>
+              <span>
+                {site.hours[0].days}, {site.hours[0].time}
+                <br />
+                {site.hours[1].days} {site.hours[1].time}
+              </span>
+            </li>
+          </ul>
+        </div>
+        <Link className="cta" href="/devis">
+          <span>
+            Parlons de
+            <br />
+            votre voiture
+          </span>
+          <small>
+            <i>→</i>Demander un devis
+          </small>
+        </Link>
+      </section>
+    </>
   );
 }
