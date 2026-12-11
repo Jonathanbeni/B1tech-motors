@@ -1,7 +1,10 @@
 "use client";
 
 import { useActionState, useState } from "react";
+import AccountHint from "@/components/AccountHint";
+import VehiclePicker from "@/components/VehiclePicker";
 import type { Day } from "@/lib/booking";
+import { prefillDefaults, type Prefill } from "@/lib/compte";
 import { services, site } from "@/lib/site";
 import { bookAppointment, type BookingState } from "./actions";
 
@@ -11,9 +14,10 @@ const initial: BookingState = { ok: false };
  * Réservation en 3 temps : jour → créneau → coordonnées.
  * Les jours et créneaux sont des boutons radio (accessibles au clavier).
  */
-export default function BookingForm({ days }: { days: Day[] }) {
+export default function BookingForm({ days, prefill }: { days: Day[]; prefill?: Prefill | null }) {
   const [state, action, pending] = useActionState(bookAppointment, initial);
-  const v = state.values ?? {};
+  // Après une erreur : les valeurs saisies ; sinon celles du compte client (s'il est connecté)
+  const v = state.values ?? prefillDefaults(prefill);
   const err = state.errors ?? {};
   const initialDay = days.find((d) => d.slots.some((s) => s.start === v.slot))?.date ?? days[0]?.date ?? "";
   const [day, setDay] = useState(initialDay);
@@ -130,11 +134,13 @@ export default function BookingForm({ days }: { days: Day[] }) {
           <b>3</b> Vos informations
         </legend>
         <div className="form">
+          {prefill !== undefined && <AccountHint connected={prefill !== null} next="/rendez-vous" />}
           {field("nom", "Nom et prénom", { req: true, auto: "name" })}
           {field("telephone", "Téléphone", { req: true, type: "tel", auto: "tel", ph: "06 12 34 56 78" })}
           {field("email", "E-mail (pour recevoir la confirmation)", { type: "email", auto: "email" })}
           {field("ville", "Ville", { req: true, auto: "address-level2", ph: "Bourg-en-Bresse" })}
           {field("adresse", "Adresse de l'intervention", { req: true, auto: "street-address", ph: "N° et rue, ou lieu de travail", full: true })}
+          {prefill && <VehiclePicker vehicles={prefill.vehicles} defaultId={v.vehicle_id} />}
           {field("marque", "Marque", { req: true, ph: "Peugeot" })}
           {field("modele", "Modèle", { req: true, ph: "308" })}
           {field("annee", "Année", { type: "number", ph: "2018" })}

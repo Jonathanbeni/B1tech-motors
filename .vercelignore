@@ -1,0 +1,7 @@
+# Jamais envoyé à Vercel : les clés se saisissent dans Vercel → Settings → Environment Variables
+.env
+.env.*
+!.env.example
+.claude
+reference
+*.zip

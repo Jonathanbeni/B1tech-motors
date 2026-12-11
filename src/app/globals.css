@@ -583,3 +583,45 @@ footer{background:#08090A;border-top:1px solid var(--line);padding:30px 0}
 .lb-nav.prev{left:12px}.lb-nav.next{right:12px}
 @media(max-width:600px){.lb figure{inset:64px 8px 80px}.lb-nav{top:auto;bottom:16px;transform:none}.lb-nav.prev{left:calc(50% - 64px)}.lb-nav.next{right:calc(50% - 64px)}}
 .q.msg.unread .who b::after{content:"";display:inline-block;width:8px;height:8px;margin-left:8px;border-radius:50%;background:var(--o);vertical-align:middle}
+
+/* =====================================================================
+   Espace client (même charte que le back-office, fond clair)
+   ===================================================================== */
+.ok.bad{border-left-color:#B3261E}
+.ok-title{display:block;font-size:20px;margin-bottom:6px}
+.form.one{grid-template-columns:1fr}
+.field .hint{font-size:13.5px;color:#5A6166}
+.field input[readonly]{background:#F4F5F6;color:#5A6166}
+.adm-card.wide{width:min(640px,100%)}
+.cpt-intro{margin:10px 0 22px}
+.cpt-aside{margin:-6px 0 0;font-size:14.5px}
+.cpt-switch{margin:22px 0 0;padding-top:18px;border-top:1px solid #E4E6E7;font-size:15px}
+.cpt-actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.cpt-actions .adm-btn{display:inline-flex;align-items:center;text-decoration:none}
+.cpt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cpt-grid .adm-panel{display:flex;flex-direction:column}
+.cpt-mini{list-style:none;margin:8px 0 18px;padding:0;display:grid;gap:12px}
+.cpt-mini li{display:grid;gap:4px;padding-top:12px;border-top:1px solid #E4E6E7}
+.cpt-mini li span:not(.pill){font-size:14.5px;color:#5A6166}
+.go-more{margin-top:auto;align-self:flex-start;min-height:44px;display:inline-flex;align-items:center;font-weight:600;color:#15181A;text-decoration-color:var(--o);text-underline-offset:4px}
+.cpt-cols{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;align-items:start}
+.cpt-cols aside .adm-btn{display:inline-flex;align-items:center;text-decoration:none}
+.cpt-h2-gap{margin-top:30px!important}
+.cpt-h2{font:600 18px/1.2 "Archivo",sans-serif;margin:30px 0 12px}
+.cpt-foot{margin:14px 0 0}
+.cpt-add{margin-top:24px}
+.cpt-list .q summary{grid-template-columns:minmax(0,1fr) auto}
+.cpt-del{margin-top:16px;padding-top:16px;border-top:1px solid #EEF0F1}
+.adm .warn a,.adm .note a,.adm-empty a{color:#A0300F}
+@media(max-width:980px){.cpt-grid,.cpt-cols{grid-template-columns:1fr}}
+
+/* Lien « Espace client » de l'en-tête */
+.hacc{display:inline-flex;align-items:center;min-height:44px;padding:10px 6px;color:#fff;text-decoration:none;font:600 13.5px/1 "Archivo",sans-serif;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;text-underline-offset:5px}
+.hacc:hover,.hacc[aria-current]{text-decoration:underline;text-decoration-color:var(--o)}
+.on-light .hacc{color:#15181A}
+nav.menu a{white-space:nowrap}
+nav.menu li.only-m{display:none}
+@media(max-width:980px){.hacc{display:none}nav.menu li.only-m{display:block}}
+.acc-hint{grid-column:1/-1;margin:0}
+.on-light .burger{color:#15181A;border-color:#9AA1A5}.on-light .burger i{background:#15181A;box-shadow:0 6px 0 #15181A,0 -6px 0 #15181A}
+.consent .err{display:block;margin-top:4px}

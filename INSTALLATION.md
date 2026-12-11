@@ -6,7 +6,7 @@ Ce guide active, dans l'ordre :
 | Étape | Ce qui marche ensuite | Temps |
 |---|---|---|
 | **A. E-mails (Resend)** | Messages de contact et demandes de devis **reçus par e-mail** par Christophe | 10 min |
-| **B. Base de données (Supabase)** | Back-office : historique des devis, boîte de réception des messages, **rendez-vous en ligne** et agenda | 20 min |
+| **B. Base de données (Supabase)** | Back-office : historique des devis, boîte de réception des messages, **rendez-vous en ligne** et agenda, **comptes clients** | 25 min |
 | **C. Vercel** | Les mêmes réglages sur le site en ligne | 5 min |
 
 Toutes les clés vont dans un fichier **`.env.local`** à la racine du projet
@@ -53,11 +53,23 @@ Toutes les clés vont dans un fichier **`.env.local`** à la racine du projet
    cocher *Auto Confirm User*.
 6. **SQL Editor** → *New query* → coller la requête indiquée à la fin de `installation-complete.sql`
    (la ligne `update public.profiles set role = 'admin' …`, sans les `--`) → **Run**.
-7. Relance le site, puis **teste** :
+7. **Comptes clients** — *Authentication → URL Configuration* :
+   - **Site URL** : `http://localhost:3000` pour l'instant (l'adresse du vrai site une fois en ligne)
+   - **Redirect URLs** → *Add URL* : `http://localhost:3000/**` (et plus tard `https://ton-site.vercel.app/**`)
+
+   Sans cela, le lien reçu par e-mail (confirmation d'inscription, mot de passe oublié) ne ramène pas sur le site.
+   *Authentication → Sign In / Providers → Email* : laisser **Confirm email** activé.
+   > Supabase envoie ces e-mails lui-même, mais **au maximum 2 par heure** avec son service gratuit.
+   > Pour le lancement, brancher Resend : *Authentication → Emails → SMTP Settings* → hôte `smtp.resend.com`,
+   > port `465`, utilisateur `resend`, mot de passe = la clé `re_…` (nécessite un nom de domaine vérifié sur Resend).
+8. Relance le site, puis **teste** :
    - `/devis` → envoyer une demande
    - `/contact` → envoyer un message
    - `/rendez-vous` → réserver un créneau
-   - `/admin` → se connecter : onglets **Demandes de devis**, **Messages**, **Agenda & horaires**
+   - `/admin` → se connecter : onglets **Demandes de devis**, **Messages**, **Agenda & horaires**, **Clients**
+   - `/compte/inscription` → créer un compte client **avec une autre adresse e-mail** que celle de Christophe
+     → cliquer le lien reçu → ajouter un véhicule → faire une demande sur `/devis` (formulaire pré-rempli)
+     → la demande apparaît dans **Mes devis**, et le client dans `/admin/clients`
 
 ---
 
@@ -80,3 +92,7 @@ Au **vrai lancement** seulement : ajouter `NEXT_PUBLIC_ALLOW_INDEXING=true` (le 
 | Le message n'arrive pas par e-mail | Compte Resend créé avec une autre adresse que celle de Christophe → mettre `QUOTE_NOTIFY_TO=adresse-du-compte-resend` |
 | `/admin` affiche « Accès refusé » | L'étape B.6 (rôle admin) n'a pas été faite pour ce compte |
 | « Agenda momentanément indisponible » | Le fichier SQL complet n'a pas été exécuté |
+| Le lien de confirmation renvoie sur « Ce lien n'est plus valable » | Lien déjà utilisé, expiré, ou ouvert dans un autre navigateur que celui de l'inscription : se connecter directement |
+| Le lien de confirmation ouvre une page d'erreur Supabase | L'étape B.7 (Site URL / Redirect URLs) n'est pas faite |
+| L'e-mail de confirmation n'arrive pas | Limite de 2 e-mails/heure de Supabase atteinte, ou spams → brancher Resend en SMTP (B.7) |
+| Base déjà installée avant les comptes clients | Relancer simplement tout `installation-complete.sql` : il ne supprime rien |

@@ -3,6 +3,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { PageHero } from "@/components/Sections";
 import { getFreeDays } from "@/lib/booking-server";
+import { getPrefill } from "@/lib/session";
 import { photos } from "@/lib/photos";
 import { site } from "@/lib/site";
 import { supabaseConfigured } from "@/lib/supabase/server";
@@ -78,7 +79,7 @@ async function Slots() {
     );
   }
   await connection(); // créneaux calculés à chaque visite (jamais mis en cache)
-  const { days, error } = await getFreeDays();
+  const [{ days, error }, prefill] = await Promise.all([getFreeDays(), getPrefill()]);
   if (error) {
     console.error("Créneaux illisibles :", error);
     return (
@@ -90,5 +91,5 @@ async function Slots() {
       </div>
     );
   }
-  return <BookingForm days={days} />;
+  return <BookingForm days={days} prefill={prefill} />;
 }

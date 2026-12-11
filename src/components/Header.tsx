@@ -22,7 +22,8 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const cls = ["site-head", scrolled && "scrolled", pathname.startsWith("/admin") && "on-light"].filter(Boolean).join(" ");
+  const inAccount = pathname.startsWith("/compte");
+  const cls = ["site-head", scrolled && "scrolled", (pathname.startsWith("/admin") || pathname.startsWith("/compte")) && "on-light"].filter(Boolean).join(" ");
 
   return (
     <header className={cls}>
@@ -52,8 +53,17 @@ export default function Header() {
                 </li>
               );
             })}
+            <li className="only-m">
+              <Link href="/compte" aria-current={inAccount ? "page" : undefined} onClick={() => setOpen(false)}>
+                Espace client
+              </Link>
+            </li>
           </ul>
         </nav>
+
+        <Link className="hacc" href="/compte" aria-current={inAccount ? "page" : undefined}>
+          Espace client
+        </Link>
 
         <Link className="hcta" href="/devis">
           Devis gratuit

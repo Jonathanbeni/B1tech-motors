@@ -2,10 +2,11 @@
 
 import { Resend } from "resend";
 import { quoteSchema, serviceLabel, type QuoteFormState } from "@/lib/quotes";
+import { ownerAndVehicle } from "@/lib/session";
 import { site } from "@/lib/site";
 import { createAdminClient, supabaseConfigured } from "@/lib/supabase/server";
 
-const FIELDS = ["nom", "telephone", "email", "ville", "marque", "modele", "annee", "prestation", "description", "date_souhaitee"];
+const FIELDS = ["nom", "telephone", "email", "ville", "marque", "modele", "annee", "prestation", "description", "date_souhaitee", "vehicle_id"];
 
 /**
  * Enregistre une demande de devis dans Supabase, puis prévient Christophe par e-mail (si Resend est configuré).
@@ -34,7 +35,11 @@ export async function submitQuote(_prev: QuoteFormState, formData: FormData): Pr
   // 1) Enregistrement dans la base (si Supabase est configuré)
   let saved = false;
   if (supabaseConfigured) {
-    const { error } = await createAdminClient().from("quote_requests").insert(data);
+    // Client connecté : la demande est rattachée à son compte (et à son véhicule s'il l'a choisi)
+    const { client_id, vehicle_id } = await ownerAndVehicle(String(formData.get("vehicle_id") ?? "") || undefined);
+    const { error } = await createAdminClient()
+      .from("quote_requests")
+      .insert({ ...data, ...(client_id && { client_id }), ...(vehicle_id && { vehicle_id }) });
     if (error) console.error("Enregistrement du devis impossible :", error.message);
     else saved = true;
   }

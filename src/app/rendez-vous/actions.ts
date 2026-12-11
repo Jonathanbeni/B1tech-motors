@@ -5,6 +5,7 @@ import { z } from "zod";
 import { formatDateTime } from "@/lib/booking";
 import { getFreeDays } from "@/lib/booking-server";
 import { serviceLabel } from "@/lib/quotes";
+import { ownerAndVehicle } from "@/lib/session";
 import { services, site } from "@/lib/site";
 import { createAdminClient, supabaseConfigured } from "@/lib/supabase/server";
 
@@ -34,7 +35,7 @@ const schema = z.object({
   consent: z.literal("on", { error: "Merci d'accepter pour que je puisse vous recontacter." }),
 });
 
-const FIELDS = ["slot", "nom", "telephone", "email", "adresse", "ville", "marque", "modele", "annee", "prestation", "description"];
+const FIELDS = ["slot", "nom", "telephone", "email", "adresse", "ville", "marque", "modele", "annee", "prestation", "description", "vehicle_id"];
 const TAKEN = "Ce créneau vient d'être réservé par quelqu'un d'autre. Merci d'en choisir un autre.";
 
 /** Enregistre une demande de rendez-vous (à confirmer par Christophe) */
@@ -64,9 +65,11 @@ export async function bookAppointment(_prev: BookingState, formData: FormData): 
   const { slot: _s, consent: _c, ...data } = parsed.data;
   void _s;
   void _c;
+  // Client connecté : le rendez-vous est rattaché à son compte (et à son véhicule s'il l'a choisi)
+  const { client_id, vehicle_id } = await ownerAndVehicle(String(formData.get("vehicle_id") ?? "") || undefined);
   const { error } = await createAdminClient()
     .from("appointments")
-    .insert({ ...data, debut: slot.start, fin: slot.end });
+    .insert({ ...data, debut: slot.start, fin: slot.end, ...(client_id && { client_id }), ...(vehicle_id && { vehicle_id }) });
 
   if (error) {
     // 23505 = créneau pris entre-temps (index unique de la base)
@@ -119,7 +122,9 @@ async function notify(d: {
         `Confirmer dans l'agenda : ${site.url}/admin/agenda`,
       ].join("\n"),
     });
-    if (d.email) {
+    // Confirmation au client : seulement avec un domaine vérifié chez Resend (RESEND_FROM),
+    // sinon Resend refuse tout destinataire autre que l'adresse du compte.
+    if (d.email && process.env.RESEND_FROM) {
       await resend.emails.send({
         from,
         to: d.email,

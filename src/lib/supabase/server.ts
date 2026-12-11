@@ -1,6 +1,7 @@
 import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { createClient as createJsClient } from "@supabase/supabase-js";
+import { io } from "next/cache";
 import { cookies } from "next/headers";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -16,6 +17,8 @@ export const supabaseConfigured = Boolean(url && publishableKey && secretKey);
  */
 export async function createClient() {
   const cookieStore = await cookies();
+  // Supabase lit l'heure (expiration de la session) : à faire au moment de la visite, jamais pendant le pré-rendu
+  await io();
   return createServerClient(url!, publishableKey!, {
     cookies: {
       getAll() {

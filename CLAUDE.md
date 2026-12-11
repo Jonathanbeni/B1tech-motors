@@ -62,7 +62,7 @@ Admin : `/admin` (vue du jour), `/admin/demandes`, `/admin/devis`, `/admin/agend
 1. ✅ **Socle** (FAIT) : créer le projet Next.js, porter le design de `reference/` (layout, header, footer, page d'accueil),
    créer les pages publiques, déployer sur Vercel.
 2. ✅ **Devis** (FAIT — reste à tester avec le vrai projet Supabase) : formulaire `/devis` enregistré dans Supabase + e-mail à Christophe + `/admin/demandes`.
-3. **Comptes clients** : inscription/connexion, profil, véhicules, historique ; RLS.
+3. ✅ **Comptes clients** (FAIT — reste à tester avec Supabase) : inscription/connexion, profil, véhicules, historique ; RLS.
 4. ✅ **Rendez-vous** (FAIT — reste à tester avec Supabase) : disponibilités, réservation de créneau après devis accepté, e-mails de confirmation et rappel.
 5. **Paiement** : Stripe Checkout (acompte / solde), webhooks, factures PDF numérotées.
 6. **Finitions** : RGPD (consentement, suppression de compte, export), SEO local (balises, sitemap,
@@ -122,3 +122,16 @@ Vérifie toujours avec `npm run build` et `npm run lint` avant de dire qu'une é
   (chaque formulaire fonctionne avec Resend seul, Supabase seul, ou les deux)
 - `/admin/messages` : boîte de réception (lu / non lu / archives)
 - Galerie : `src/lib/gallery.ts` + `src/components/Gallery.tsx` (visionneuse `<dialog>`), photos Pexels marquées « Photos d'illustration »
+
+## Étape 3 (faite) — comptes clients
+- SQL : `supabase/comptes-clients.sql` (inclus dans installation-complete.sql, partie 4/4) : colonnes du profil,
+  table `vehicles` (RLS client + admin), `vehicle_id` sur devis/RDV, trigger qui empêche un client de changer son rôle,
+  fonction `claim_my_requests()` (rattache les anciennes demandes faites avec le même e-mail confirmé)
+- `src/lib/compte.ts` : schémas Zod, types, libellés client, `safeNext` ; `src/lib/session.ts` : `getSessionUser`, `requireClient`, `getPrefill`, `ownerAndVehicle`
+- `src/app/compte/` : connexion, inscription, mot-de-passe-oublie, nouveau-mot-de-passe, tableau de bord, profil,
+  vehicules, devis, rendez-vous, factures (attente étape 5) ; formulaires dans `forms.tsx`, actions dans `actions.ts`
+- `src/app/auth/confirm/route.ts` : arrivée des liens e-mail Supabase (`?code=` ou `?token_hash=&type=`)
+- `src/proxy.ts` protège aussi `/compte/*` (sauf connexion, inscription, mot de passe oublié)
+- `/devis` et `/rendez-vous` : pré-remplis pour un client connecté (`VehiclePicker`, `AccountHint`), demande rattachée au compte
+- `/admin/clients` : liste des comptes avec véhicules et nombre de devis/RDV
+- Supabase : Site URL + Redirect URLs à régler (INSTALLATION.md B.7) ; suppression de compte et export = étape 6 (RGPD)

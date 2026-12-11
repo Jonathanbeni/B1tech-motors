@@ -2,8 +2,11 @@
 
 import { useActionState, useEffect, useRef } from "react";
 import { submitQuote } from "@/app/devis/actions";
+import { prefillDefaults, type Prefill } from "@/lib/compte";
 import type { QuoteFormState } from "@/lib/quotes";
 import { services, site } from "@/lib/site";
+import AccountHint from "./AccountHint";
+import VehiclePicker from "./VehiclePicker";
 
 const initial: QuoteFormState = { ok: false };
 
@@ -11,12 +14,14 @@ const initial: QuoteFormState = { ok: false };
  * Formulaire de demande de devis.
  * L'envoi passe par la Server Action `submitQuote` (src/app/devis/actions.ts) :
  * validation, enregistrement dans Supabase, e-mail à Christophe.
+ * Client connecté (prefill) : coordonnées et véhicule pré-remplis, demande rattachée à son compte.
  */
-export default function QuoteForm() {
+export default function QuoteForm({ prefill }: { prefill?: Prefill | null }) {
   const [state, action, pending] = useActionState(submitQuote, initial);
   const selectRef = useRef<HTMLSelectElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
-  const v = state.values ?? {};
+  // Après une erreur : les valeurs saisies ; sinon celles du compte client (s'il est connecté)
+  const v = state.values ?? prefillDefaults(prefill);
   const err = state.errors ?? {};
 
   // Pré-sélectionne la prestation si on arrive depuis /prestations (?prestation=freinage)
@@ -87,6 +92,9 @@ export default function QuoteForm() {
         <input id="site_web" name="site_web" tabIndex={-1} autoComplete="off" />
       </div>
 
+      {/* prefill : undefined = inconnu (chargement / comptes inactifs), null = visiteur anonyme */}
+      {prefill !== undefined && <AccountHint connected={prefill !== null} next="/devis" />}
+
       <fieldset>
         <legend>Vos coordonnées</legend>
         {field("nom", "Nom et prénom", { required: true, auto: "name" })}
@@ -97,6 +105,7 @@ export default function QuoteForm() {
 
       <fieldset>
         <legend>Votre véhicule</legend>
+        {prefill && <VehiclePicker vehicles={prefill.vehicles} defaultId={v.vehicle_id} />}
         {field("marque", "Marque", { required: true, ph: "Renault" })}
         {field("modele", "Modèle", { required: true, ph: "Clio IV" })}
         {field("annee", "Année", { type: "number", ph: "2016" })}

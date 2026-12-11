@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import QuoteForm from "@/components/QuoteForm";
 import { photos } from "@/lib/photos";
 import { PageHero } from "@/components/Sections";
+import { getPrefill } from "@/lib/session";
 import { site } from "@/lib/site";
+import { supabaseConfigured } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
   title: "Demande de devis gratuit",
@@ -27,7 +30,13 @@ export default function Devis() {
       />
       <section className="sec light">
         <div className="in-w form-grid">
-          <QuoteForm />
+          {supabaseConfigured ? (
+            <Suspense fallback={<QuoteForm />}>
+              <QuoteFormForUser />
+            </Suspense>
+          ) : (
+            <QuoteForm />
+          )}
           <aside className="aside-card" aria-label="Coordonnées">
             <h2>Plus rapide par téléphone</h2>
             <dl>
@@ -59,4 +68,9 @@ export default function Devis() {
       </section>
     </>
   );
+}
+
+/** Lit la session (dans le Suspense) pour pré-remplir le formulaire d'un client connecté */
+async function QuoteFormForUser() {
+  return <QuoteForm prefill={await getPrefill()} />;
 }

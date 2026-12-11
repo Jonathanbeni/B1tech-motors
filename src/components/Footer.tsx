@@ -44,6 +44,9 @@ export default function Footer() {
               <li>
                 <Link href="/zone-intervention">Zone d&apos;intervention</Link>
               </li>
+              <li>
+                <Link href="/compte">Espace client</Link>
+              </li>
             </ul>
           </nav>
 
